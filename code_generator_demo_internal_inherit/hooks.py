@@ -61,7 +61,7 @@ def post_init_hook(env):
         "order": "id",
     }
     dct_field = {
-        "x_feature_text": {
+        "feature_text": {
             "code_generator_sequence": 1,
             "field_description": "Feature demo",
             "is_show_whitelist_model_inherit": True,
