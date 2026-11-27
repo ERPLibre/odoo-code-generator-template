@@ -216,7 +216,6 @@ def post_init_hook(env):
             ("user_id", "=", env.ref("base.user_root").id),
             ("interval_number", "=", 1),
             ("interval_type", "=", "days"),
-            ("numbercall", "=", -1),
             (
                 "nextcall_template",
                 "=",
@@ -235,7 +234,6 @@ def post_init_hook(env):
             "user_id": env.ref("base.user_root").id,
             "interval_number": 1,
             "interval_type": "days",
-            "numbercall": -1,
             "nextcall_template": (
                 "(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d"
                 " 03:00:00')"
@@ -745,7 +743,7 @@ return pysftp.Connection(**params, cnopts=cnopts)''',
             {
                 "section_type": "body",
                 "item_type": "div",
-                "attrs": "{'invisible': [('method', '!=', 'sftp')]}",
+                "invisible": "method != 'sftp'",
                 "sequence": 2,
             }
         )
@@ -989,7 +987,7 @@ return pysftp.Connection(**params, cnopts=cnopts)''',
         view_code_generator = env["code.generator.view"].create(
             {
                 "code_generator_id": code_generator_id.id,
-                "view_type": "tree",
+                "view_type": "list",
                 "view_name": "db.backup tree",
                 "m2o_model": model_db_backup.id,
                 "view_item_ids": [(6, 0, lst_item_view)],
