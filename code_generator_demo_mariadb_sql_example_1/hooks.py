@@ -199,9 +199,7 @@ organization_arrondissement.access_url = (
             "code_generator_sequence": 14,
             "code_generator_list_view_sequence": 20,
             "field_description": "Demande de services",
-            "help": (
-                "La demande de services qui est visée par ce commentaire."
-            ),
+            "help": ("La demande de services qui est visée par ce commentaire."),
             "relation": "organization.demande.service",
             "ttype": "many2one",
         },
@@ -371,8 +369,7 @@ if not value:
 rec.nom_complet = value""",
                 "name": "_compute_nom_complet",
                 "decorator": (
-                    '@api.depends("type_offre", "number",'
-                    ' "degre_satisfaction")'
+                    '@api.depends("type_offre", "number",' ' "degre_satisfaction")'
                 ),
                 "param": "self",
                 "sequence": 1,
@@ -1289,8 +1286,7 @@ organization_fichier.access_url = (
             "code_generator_sequence": 41,
             "field_description": "Sexe",
             "selection": (
-                "[('femme', 'Femme'), ('homme', 'Homme'), ('autre',"
-                " 'Autre')]"
+                "[('femme', 'Femme'), ('homme', 'Homme'), ('autre'," " 'Autre')]"
             ),
             "ttype": "selection",
         },
@@ -1741,8 +1737,7 @@ organization_offre_service.access_url = (
             "code_generator_list_view_sequence": 16,
             "field_description": "Groupe d'achats des administrateurs",
             "help": (
-                "Permet de rendre accessible les achats pour les"
-                " administrateurs."
+                "Permet de rendre accessible les achats pour les" " administrateurs."
             ),
             "ttype": "boolean",
         },
@@ -2595,9 +2590,7 @@ rec.nom_complet = value""",
     model_name = "organization_type_service_categorie"
     lst_depend_model = ["portal.mixin"]
     dct_model = {
-        "description": (
-            "Les catégories de types de services des Organizations"
-        ),
+        "description": ("Les catégories de types de services des Organizations"),
         "rec_name": "nom",
     }
     dct_field = {
@@ -2638,14 +2631,12 @@ rec.nom_complet = value""",
             "ttype": "char",
         },
     }
-    model_organization_type_service_categorie = (
-        code_generator_id.add_update_model(
-            model_model,
-            model_name,
-            dct_field=dct_field,
-            dct_model=dct_model,
-            lst_depend_model=lst_depend_model,
-        )
+    model_organization_type_service_categorie = code_generator_id.add_update_model(
+        model_model,
+        model_name,
+        dct_field=dct_field,
+        dct_model=dct_model,
+        lst_depend_model=lst_depend_model,
     )
 
     # Generate code
@@ -2722,14 +2713,12 @@ organization_type_service_categorie.access_url = (
             "ttype": "char",
         },
     }
-    model_organization_type_service_sous_categorie = (
-        code_generator_id.add_update_model(
-            model_model,
-            model_name,
-            dct_field=dct_field,
-            dct_model=dct_model,
-            lst_depend_model=lst_depend_model,
-        )
+    model_organization_type_service_sous_categorie = code_generator_id.add_update_model(
+        model_model,
+        model_name,
+        dct_field=dct_field,
+        dct_model=dct_model,
+        lst_depend_model=lst_depend_model,
     )
 
     # Generate code
@@ -31026,9 +31015,7 @@ organization_ville.access_url = (
                 "m2o_model": model_organization_type_service_sous_categorie.id,
                 "view_item_ids": [(6, 0, lst_item_view)],
                 "has_body_sheet": True,
-                "id_name": (
-                    "organization_type_service_sous_categorie_view_form"
-                ),
+                "id_name": ("organization_type_service_sous_categorie_view_form"),
             }
         )
         lst_view_id.append(view_code_generator.id)
@@ -31089,17 +31076,11 @@ organization_ville.access_url = (
             {
                 "code_generator_id": code_generator_id.id,
                 "view_type": "graph",
-                "view_name": (
-                    "organization_type_service_sous_categorie_graph"
-                ),
-                "view_attr_string": (
-                    "Organization type service sous categorie"
-                ),
+                "view_name": ("organization_type_service_sous_categorie_graph"),
+                "view_attr_string": ("Organization type service sous categorie"),
                 "m2o_model": model_organization_type_service_sous_categorie.id,
                 "view_item_ids": [(6, 0, lst_item_view)],
-                "id_name": (
-                    "organization_type_service_sous_categorie_view_graph"
-                ),
+                "id_name": ("organization_type_service_sous_categorie_view_graph"),
             }
         )
         lst_view_id.append(view_code_generator.id)
@@ -31403,15 +31384,11 @@ organization_ville.access_url = (
             {
                 "code_generator_id": code_generator_id.id,
                 "view_type": "kanban",
-                "view_name": (
-                    "organization_type_service_sous_categorie_kanban"
-                ),
+                "view_name": ("organization_type_service_sous_categorie_kanban"),
                 "view_attr_class": "o_kanban_mobile",
                 "m2o_model": model_organization_type_service_sous_categorie.id,
                 "view_item_ids": [(6, 0, lst_item_view)],
-                "id_name": (
-                    "organization_type_service_sous_categorie_view_kanban"
-                ),
+                "id_name": ("organization_type_service_sous_categorie_view_kanban"),
             }
         )
         lst_view_id.append(view_code_generator.id)
@@ -31472,17 +31449,11 @@ organization_ville.access_url = (
             {
                 "code_generator_id": code_generator_id.id,
                 "view_type": "pivot",
-                "view_name": (
-                    "organization_type_service_sous_categorie_pivot"
-                ),
-                "view_attr_string": (
-                    "Organization type service sous categorie"
-                ),
+                "view_name": ("organization_type_service_sous_categorie_pivot"),
+                "view_attr_string": ("Organization type service sous categorie"),
                 "m2o_model": model_organization_type_service_sous_categorie.id,
                 "view_item_ids": [(6, 0, lst_item_view)],
-                "id_name": (
-                    "organization_type_service_sous_categorie_view_pivot"
-                ),
+                "id_name": ("organization_type_service_sous_categorie_view_pivot"),
             }
         )
         lst_view_id.append(view_code_generator.id)
@@ -31567,17 +31538,11 @@ organization_ville.access_url = (
             {
                 "code_generator_id": code_generator_id.id,
                 "view_type": "search",
-                "view_name": (
-                    "organization_type_service_sous_categorie_search"
-                ),
-                "view_attr_string": (
-                    "Organization type service sous categorie"
-                ),
+                "view_name": ("organization_type_service_sous_categorie_search"),
+                "view_attr_string": ("Organization type service sous categorie"),
                 "m2o_model": model_organization_type_service_sous_categorie.id,
                 "view_item_ids": [(6, 0, lst_item_view)],
-                "id_name": (
-                    "organization_type_service_sous_categorie_view_search"
-                ),
+                "id_name": ("organization_type_service_sous_categorie_view_search"),
             }
         )
         lst_view_id.append(view_code_generator.id)
@@ -31648,9 +31613,7 @@ organization_ville.access_url = (
                 "view_name": ("organization_type_service_sous_categorie_tree"),
                 "m2o_model": model_organization_type_service_sous_categorie.id,
                 "view_item_ids": [(6, 0, lst_item_view)],
-                "id_name": (
-                    "organization_type_service_sous_categorie_view_tree"
-                ),
+                "id_name": ("organization_type_service_sous_categorie_view_tree"),
             }
         )
         lst_view_id.append(view_code_generator.id)
@@ -32973,9 +32936,7 @@ organization_ville.access_url = (
             {
                 "code_generator_id": code_generator_id.id,
                 "name": "Commentaire",
-                "id_name": (
-                    "organization_commentaire_commentaire_action_window"
-                ),
+                "id_name": ("organization_commentaire_commentaire_action_window"),
                 "model_name": "organization.commentaire",
                 "view_type": "form",
                 "view_mode": "kanban,list,pivot,graph,form",
@@ -33066,9 +33027,7 @@ organization_ville.access_url = (
             {
                 "code_generator_id": code_generator_id.id,
                 "name": "Occupation",
-                "id_name": (
-                    "organization_occupation_occupation_action_window"
-                ),
+                "id_name": ("organization_occupation_occupation_action_window"),
                 "model_name": "organization.occupation",
                 "view_type": "form",
                 "view_mode": "kanban,list,pivot,graph,form",
@@ -33094,9 +33053,7 @@ organization_ville.access_url = (
             {
                 "code_generator_id": code_generator_id.id,
                 "name": "Organization",
-                "id_name": (
-                    "organization_organization_organization_action_window"
-                ),
+                "id_name": ("organization_organization_organization_action_window"),
                 "model_name": "organization.organization",
                 "view_type": "form",
                 "view_mode": "kanban,list,pivot,graph,form",
@@ -33135,9 +33092,7 @@ organization_ville.access_url = (
             {
                 "code_generator_id": code_generator_id.id,
                 "name": "Provenance",
-                "id_name": (
-                    "organization_provenance_provenance_action_window"
-                ),
+                "id_name": ("organization_provenance_provenance_action_window"),
                 "model_name": "organization.provenance",
                 "view_type": "form",
                 "view_mode": "kanban,list,pivot,graph,form",
@@ -33295,9 +33250,7 @@ organization_ville.access_url = (
                 "name": "Arrondissement",
                 "id_name": "arrondissement",
                 "sequence": 1,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_location"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_location"),
                 "m2o_act_window": organization_arrondissement_arrondissement_action_window.id,
             }
         )
@@ -33357,9 +33310,7 @@ organization_ville.access_url = (
                 "name": "Droits administratifs",
                 "id_name": "droits_administratifs",
                 "sequence": 5,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_configuration"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_configuration"),
                 "m2o_act_window": organization_droits_admin_droits_administratifs_action_window.id,
             }
         )
@@ -33379,9 +33330,7 @@ organization_ville.access_url = (
                 "name": "Fichier",
                 "id_name": "fichier",
                 "sequence": 7,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_document"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_document"),
                 "m2o_act_window": organization_fichier_fichier_action_window.id,
             }
         )
@@ -33391,9 +33340,7 @@ organization_ville.access_url = (
                 "name": "Catégorie de services",
                 "id_name": "group_categorie_de_services",
                 "sequence": 0,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.parent_service"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.parent_service"),
                 "ignore_act_window": True,
             }
         )
@@ -33403,9 +33350,7 @@ organization_ville.access_url = (
                 "name": "Configuration",
                 "id_name": "group_configuration",
                 "sequence": 1,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.parent_configuration"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.parent_configuration"),
                 "ignore_act_window": True,
             }
         )
@@ -33415,9 +33360,7 @@ organization_ville.access_url = (
                 "name": "Document",
                 "id_name": "group_document",
                 "sequence": 2,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.parent_organization"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.parent_organization"),
                 "ignore_act_window": True,
             }
         )
@@ -33427,9 +33370,7 @@ organization_ville.access_url = (
                 "name": "Location",
                 "id_name": "group_location",
                 "sequence": 3,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.parent_configuration"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.parent_configuration"),
                 "ignore_act_window": True,
             }
         )
@@ -33439,9 +33380,7 @@ organization_ville.access_url = (
                 "name": "Membre",
                 "id_name": "group_membre",
                 "sequence": 4,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.parent_organization"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.parent_organization"),
                 "ignore_act_window": True,
             }
         )
@@ -33451,9 +33390,7 @@ organization_ville.access_url = (
                 "name": "Organization",
                 "id_name": "group_organization",
                 "sequence": 5,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.parent_organization"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.parent_organization"),
                 "ignore_act_window": True,
             }
         )
@@ -33463,9 +33400,7 @@ organization_ville.access_url = (
                 "name": "Service",
                 "id_name": "group_service",
                 "sequence": 6,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.parent_service"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.parent_service"),
                 "ignore_act_window": True,
             }
         )
@@ -33475,9 +33410,7 @@ organization_ville.access_url = (
                 "name": "Statistique",
                 "id_name": "group_statistique",
                 "sequence": 7,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.parent_organization"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.parent_organization"),
                 "ignore_act_window": True,
             }
         )
@@ -33509,9 +33442,7 @@ organization_ville.access_url = (
                 "name": "Occupation",
                 "id_name": "occupation",
                 "sequence": 9,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_statistique"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_statistique"),
                 "m2o_act_window": organization_occupation_occupation_action_window.id,
             }
         )
@@ -33531,9 +33462,7 @@ organization_ville.access_url = (
                 "name": "Organization",
                 "id_name": "organization",
                 "sequence": 11,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_organization"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_organization"),
                 "m2o_act_window": organization_organization_organization_action_window.id,
             }
         )
@@ -33543,9 +33472,7 @@ organization_ville.access_url = (
                 "name": "Origine",
                 "id_name": "origine",
                 "sequence": 12,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_statistique"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_statistique"),
                 "m2o_act_window": organization_origine_origine_action_window.id,
             }
         )
@@ -33591,9 +33518,7 @@ organization_ville.access_url = (
                 "name": "Point de services",
                 "id_name": "point_de_services",
                 "sequence": 13,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_organization"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_organization"),
                 "m2o_act_window": organization_point_service_point_de_services_action_window.id,
             }
         )
@@ -33603,9 +33528,7 @@ organization_ville.access_url = (
                 "name": "Provenance",
                 "id_name": "provenance",
                 "sequence": 14,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_statistique"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_statistique"),
                 "m2o_act_window": organization_provenance_provenance_action_window.id,
             }
         )
@@ -33615,9 +33538,7 @@ organization_ville.access_url = (
                 "name": "Quartier",
                 "id_name": "quartier",
                 "sequence": 15,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_location"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_location"),
                 "m2o_act_window": organization_quartier_quartier_action_window.id,
             }
         )
@@ -33627,9 +33548,7 @@ organization_ville.access_url = (
                 "name": "Région",
                 "id_name": "region",
                 "sequence": 16,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_location"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_location"),
                 "m2o_act_window": organization_region_region_action_window.id,
             }
         )
@@ -33639,9 +33558,7 @@ organization_ville.access_url = (
                 "name": "Revenu familial",
                 "id_name": "revenu_familial",
                 "sequence": 17,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_statistique"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_statistique"),
                 "m2o_act_window": organization_revenu_familial_revenu_familial_action_window.id,
             }
         )
@@ -33651,9 +33568,7 @@ organization_ville.access_url = (
                 "name": "Situation maison",
                 "id_name": "situation_maison",
                 "sequence": 18,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_statistique"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_statistique"),
                 "m2o_act_window": organization_situation_maison_situation_maison_action_window.id,
             }
         )
@@ -33673,9 +33588,7 @@ organization_ville.access_url = (
                 "name": "Type de communications",
                 "id_name": "type_de_communications",
                 "sequence": 19,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_statistique"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_statistique"),
                 "m2o_act_window": organization_type_communication_type_de_communications_action_window.id,
             }
         )
@@ -33685,9 +33598,7 @@ organization_ville.access_url = (
                 "name": "Type de comptes membre",
                 "id_name": "type_de_comptes_membre",
                 "sequence": 20,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_configuration"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_configuration"),
                 "m2o_act_window": organization_type_compte_type_de_comptes_membre_action_window.id,
             }
         )
@@ -33697,9 +33608,7 @@ organization_ville.access_url = (
                 "name": "Type de fichiers",
                 "id_name": "type_de_fichiers",
                 "sequence": 21,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_document"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_document"),
                 "m2o_act_window": organization_type_fichier_type_de_fichiers_action_window.id,
             }
         )
@@ -33719,9 +33628,7 @@ organization_ville.access_url = (
                 "name": "Type de téléphones",
                 "id_name": "type_de_telephones",
                 "sequence": 25,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_statistique"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_statistique"),
                 "m2o_act_window": organization_type_telephone_type_de_telephones_action_window.id,
             }
         )
@@ -33731,9 +33638,7 @@ organization_ville.access_url = (
                 "name": "Ville",
                 "id_name": "ville",
                 "sequence": 26,
-                "parent_id_name": (
-                    "demo_mariadb_sql_example_1.group_location"
-                ),
+                "parent_id_name": ("demo_mariadb_sql_example_1.group_location"),
                 "m2o_act_window": organization_ville_ville_action_window.id,
             }
         )
@@ -33758,8 +33663,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_arrondissement Access User types / Internal"
-                " User"
+                "organization_arrondissement Access User types / Internal" " User"
             ),
             "model_id": model_organization_arrondissement.id,
             "group_id": group_id.id,
@@ -33806,9 +33710,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_commentaire Access User types / Internal" " User"
-            ),
+            "name": ("organization_commentaire Access User types / Internal" " User"),
             "model_id": model_organization_commentaire.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -33855,8 +33757,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_demande_adhesion Access User types /"
-                " Internal User"
+                "organization_demande_adhesion Access User types /" " Internal User"
             ),
             "model_id": model_organization_demande_adhesion.id,
             "group_id": group_id.id,
@@ -33879,9 +33780,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_portal").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_demande_adhesion Access User types / Portal"
-            ),
+            "name": ("organization_demande_adhesion Access User types / Portal"),
             "model_id": model_organization_demande_adhesion.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -33893,9 +33792,7 @@ organization_ville.access_url = (
 
     env["ir.model.data"].create(
         {
-            "name": (
-                "organization_demande_adhesion_access_user_types_/_portal"
-            ),
+            "name": ("organization_demande_adhesion_access_user_types_/_portal"),
             "model": "ir.model.access",
             "module": MODULE_NAME,
             "res_id": access_id.id,
@@ -33908,8 +33805,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_demande_service Access User types / Internal"
-                " User"
+                "organization_demande_service Access User types / Internal" " User"
             ),
             "model_id": model_organization_demande_service.id,
             "group_id": group_id.id,
@@ -33932,9 +33828,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_portal").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_demande_service Access User types / Portal"
-            ),
+            "name": ("organization_demande_service Access User types / Portal"),
             "model_id": model_organization_demande_service.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -33946,9 +33840,7 @@ organization_ville.access_url = (
 
     env["ir.model.data"].create(
         {
-            "name": (
-                "organization_demande_service_access_user_types_/_portal"
-            ),
+            "name": ("organization_demande_service_access_user_types_/_portal"),
             "model": "ir.model.access",
             "module": MODULE_NAME,
             "res_id": access_id.id,
@@ -33960,10 +33852,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_droits_admin Access User types / Internal"
-                " User"
-            ),
+            "name": ("organization_droits_admin Access User types / Internal" " User"),
             "model_id": model_organization_droits_admin.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34010,8 +33899,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_echange_service Access User types / Internal"
-                " User"
+                "organization_echange_service Access User types / Internal" " User"
             ),
             "model_id": model_organization_echange_service.id,
             "group_id": group_id.id,
@@ -34034,9 +33922,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_portal").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_echange_service Access User types / Portal"
-            ),
+            "name": ("organization_echange_service Access User types / Portal"),
             "model_id": model_organization_echange_service.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34048,9 +33934,7 @@ organization_ville.access_url = (
 
     env["ir.model.data"].create(
         {
-            "name": (
-                "organization_echange_service_access_user_types_/_portal"
-            ),
+            "name": ("organization_echange_service_access_user_types_/_portal"),
             "model": "ir.model.access",
             "module": MODULE_NAME,
             "res_id": access_id.id,
@@ -34154,9 +34038,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_occupation Access User types / Internal User"
-            ),
+            "name": ("organization_occupation Access User types / Internal User"),
             "model_id": model_organization_occupation.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34168,9 +34050,7 @@ organization_ville.access_url = (
 
     env["ir.model.data"].create(
         {
-            "name": (
-                "organization_occupation_access_user_types_/_internal_user"
-            ),
+            "name": ("organization_occupation_access_user_types_/_internal_user"),
             "model": "ir.model.access",
             "module": MODULE_NAME,
             "res_id": access_id.id,
@@ -34204,10 +34084,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_offre_service Access User types / Internal"
-                " User"
-            ),
+            "name": ("organization_offre_service Access User types / Internal" " User"),
             "model_id": model_organization_offre_service.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34253,10 +34130,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_organization Access User types / Internal"
-                " User"
-            ),
+            "name": ("organization_organization Access User types / Internal" " User"),
             "model_id": model_organization_organization.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34348,10 +34222,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_point_service Access User types / Internal"
-                " User"
-            ),
+            "name": ("organization_point_service Access User types / Internal" " User"),
             "model_id": model_organization_point_service.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34397,9 +34268,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_provenance Access User types / Internal User"
-            ),
+            "name": ("organization_provenance Access User types / Internal User"),
             "model_id": model_organization_provenance.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34411,9 +34280,7 @@ organization_ville.access_url = (
 
     env["ir.model.data"].create(
         {
-            "name": (
-                "organization_provenance_access_user_types_/_internal_user"
-            ),
+            "name": ("organization_provenance_access_user_types_/_internal_user"),
             "model": "ir.model.access",
             "module": MODULE_NAME,
             "res_id": access_id.id,
@@ -34447,9 +34314,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_quartier Access User types / Internal User"
-            ),
+            "name": ("organization_quartier Access User types / Internal User"),
             "model_id": model_organization_quartier.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34461,9 +34326,7 @@ organization_ville.access_url = (
 
     env["ir.model.data"].create(
         {
-            "name": (
-                "organization_quartier_access_user_types_/_internal_user"
-            ),
+            "name": ("organization_quartier_access_user_types_/_internal_user"),
             "model": "ir.model.access",
             "module": MODULE_NAME,
             "res_id": access_id.id,
@@ -34544,8 +34407,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_revenu_familial Access User types / Internal"
-                " User"
+                "organization_revenu_familial Access User types / Internal" " User"
             ),
             "model_id": model_organization_revenu_familial.id,
             "group_id": group_id.id,
@@ -34568,9 +34430,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_portal").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_revenu_familial Access User types / Portal"
-            ),
+            "name": ("organization_revenu_familial Access User types / Portal"),
             "model_id": model_organization_revenu_familial.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34582,9 +34442,7 @@ organization_ville.access_url = (
 
     env["ir.model.data"].create(
         {
-            "name": (
-                "organization_revenu_familial_access_user_types_/_portal"
-            ),
+            "name": ("organization_revenu_familial_access_user_types_/_portal"),
             "model": "ir.model.access",
             "module": MODULE_NAME,
             "res_id": access_id.id,
@@ -34597,8 +34455,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_situation_maison Access User types /"
-                " Internal User"
+                "organization_situation_maison Access User types /" " Internal User"
             ),
             "model_id": model_organization_situation_maison.id,
             "group_id": group_id.id,
@@ -34621,9 +34478,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_portal").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_situation_maison Access User types / Portal"
-            ),
+            "name": ("organization_situation_maison Access User types / Portal"),
             "model_id": model_organization_situation_maison.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34635,9 +34490,7 @@ organization_ville.access_url = (
 
     env["ir.model.data"].create(
         {
-            "name": (
-                "organization_situation_maison_access_user_types_/_portal"
-            ),
+            "name": ("organization_situation_maison_access_user_types_/_portal"),
             "model": "ir.model.access",
             "module": MODULE_NAME,
             "res_id": access_id.id,
@@ -34650,8 +34503,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_type_communication Access User types /"
-                " Internal User"
+                "organization_type_communication Access User types /" " Internal User"
             ),
             "model_id": model_organization_type_communication.id,
             "group_id": group_id.id,
@@ -34674,9 +34526,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_portal").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_type_communication Access User types /" " Portal"
-            ),
+            "name": ("organization_type_communication Access User types /" " Portal"),
             "model_id": model_organization_type_communication.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34700,9 +34550,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_type_compte Access User types / Internal" " User"
-            ),
+            "name": ("organization_type_compte Access User types / Internal" " User"),
             "model_id": model_organization_type_compte.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34748,10 +34596,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_type_fichier Access User types / Internal"
-                " User"
-            ),
+            "name": ("organization_type_fichier Access User types / Internal" " User"),
             "model_id": model_organization_type_fichier.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34797,10 +34642,7 @@ organization_ville.access_url = (
     group_id = env.ref("base.group_user").with_context(lang=lang)
     access_id = env["ir.model.access"].create(
         {
-            "name": (
-                "organization_type_service Access User types / Internal"
-                " User"
-            ),
+            "name": ("organization_type_service Access User types / Internal" " User"),
             "model_id": model_organization_type_service.id,
             "group_id": group_id.id,
             "perm_read": True,
@@ -34872,8 +34714,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_type_service_categorie Access User types /"
-                " Portal"
+                "organization_type_service_categorie Access User types /" " Portal"
             ),
             "model_id": model_organization_type_service_categorie.id,
             "group_id": group_id.id,
@@ -34924,8 +34765,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_type_service_sous_categorie Access User"
-                " types / Portal"
+                "organization_type_service_sous_categorie Access User" " types / Portal"
             ),
             "model_id": model_organization_type_service_sous_categorie.id,
             "group_id": group_id.id,
@@ -34951,8 +34791,7 @@ organization_ville.access_url = (
     access_id = env["ir.model.access"].create(
         {
             "name": (
-                "organization_type_telephone Access User types / Internal"
-                " User"
+                "organization_type_telephone Access User types / Internal" " User"
             ),
             "model_id": model_organization_type_telephone.id,
             "group_id": group_id.id,

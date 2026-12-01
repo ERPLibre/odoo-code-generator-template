@@ -21,6 +21,5 @@ class OrganizationArrondissement(models.Model):
         super(OrganizationArrondissement, self)._compute_access_url()
         for organization_arrondissement in self:
             organization_arrondissement.access_url = (
-                "/my/organization_arrondissement/%s"
-                % organization_arrondissement.id
+                "/my/organization_arrondissement/%s" % organization_arrondissement.id
             )

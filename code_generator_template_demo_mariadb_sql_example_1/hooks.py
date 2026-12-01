@@ -15,9 +15,7 @@ def post_init_hook(env):
     short_name = MODULE_NAME.replace("_", " ").title()
 
     # Add code generator
-    categ_id = env["ir.module.category"].search(
-        [("name", "=", "Uncategorized")]
-    )
+    categ_id = env["ir.module.category"].search([("name", "=", "Uncategorized")])
     value = {
         "shortdesc": short_name,
         "name": MODULE_NAME,
@@ -63,17 +61,14 @@ def post_init_hook(env):
     value["uninstall_hook_feature_code_generator"] = True
 
     new_module_name = MODULE_NAME
-    if (
-        MODULE_NAME != "code_generator_demo"
-        and "code_generator_" in MODULE_NAME
-    ):
+    if MODULE_NAME != "code_generator_demo" and "code_generator_" in MODULE_NAME:
         if "code_generator_template" in MODULE_NAME:
             if value["enable_template_code_generator_demo"]:
-                new_module_name = f"code_generator_{MODULE_NAME[len('code_generator_template_'):]}"
+                new_module_name = (
+                    f"code_generator_{MODULE_NAME[len('code_generator_template_'):]}"
+                )
             else:
-                new_module_name = MODULE_NAME[
-                    len("code_generator_template_") :
-                ]
+                new_module_name = MODULE_NAME[len("code_generator_template_") :]
         else:
             new_module_name = MODULE_NAME[len("code_generator_") :]
         value["template_module_name"] = new_module_name

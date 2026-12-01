@@ -63,8 +63,7 @@ class OrganizationEchangeService(models.Model):
         super(OrganizationEchangeService, self)._compute_access_url()
         for organization_echange_service in self:
             organization_echange_service.access_url = (
-                "/my/organization_echange_service/%s"
-                % organization_echange_service.id
+                "/my/organization_echange_service/%s" % organization_echange_service.id
             )
 
     @api.depends("type_echange", "point_service")

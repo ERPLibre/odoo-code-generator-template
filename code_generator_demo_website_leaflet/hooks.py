@@ -52,9 +52,7 @@ def post_init_hook(env):
         "depend": depend,
         "application_type": "python",
     }
-    env["code.generator.module.external.dependency"].create(
-        [value_dependency_website]
-    )
+    env["code.generator.module.external.dependency"].create([value_dependency_website])
 
     # Model Category
     model_category = f"{MODEL_PREFIX}.category"

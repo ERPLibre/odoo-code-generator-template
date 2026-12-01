@@ -37,8 +37,7 @@ def post_init_hook(env):
     # TODO HUMAN: enable your functionality to generate
     value["enable_template_code_generator_demo"] = False
     value["template_model_name"] = (
-        "demo.model.portal; demo.model_2.portal;"
-        " demo.model_3.portal.diagram"
+        "demo.model.portal; demo.model_2.portal;" " demo.model_3.portal.diagram"
     )
     value["template_inherit_model_name"] = ""
     value["enable_template_wizard_view"] = True
@@ -82,9 +81,7 @@ def post_init_hook(env):
     code_generator_writer = env["code.generator.writer"].create([value])
 
     new_module_path = os.path.join(path_module_generate, new_module_name)
-    code_generator_writer.set_module_translator(
-        new_module_name, new_module_path
-    )
+    code_generator_writer.set_module_translator(new_module_name, new_module_path)
 
 
 def uninstall_hook(env):

@@ -19,9 +19,7 @@ def post_init_hook(env):
     short_name = MODULE_NAME.replace("_", " ").title()
 
     # Add code generator
-    categ_id = env["ir.module.category"].search(
-        [("name", "=", "Uncategorized")]
-    )
+    categ_id = env["ir.module.category"].search([("name", "=", "Uncategorized")])
     value = {
         "shortdesc": short_name,
         "name": MODULE_NAME,
@@ -226,8 +224,7 @@ def post_init_hook(env):
         new_description="Groupe d'achats des administrateurs",
         new_type="boolean",
         new_help=(
-            "Permet de rendre accessible les achats pour les"
-            " administrateurs."
+            "Permet de rendre accessible les achats pour les" " administrateurs."
         ),
     )
     db_column.update_column(
@@ -341,9 +338,7 @@ def post_init_hook(env):
     db_table.update_table(
         "tbl_categorie",
         new_model_name="organization.type.service.categorie",
-        new_description=(
-            "Les catégories de types de services des Organizations"
-        ),
+        new_description=("Les catégories de types de services des Organizations"),
         new_rec_name="nom",
         nomenclator=True,
         menu_group="Catégorie de services",
@@ -591,8 +586,7 @@ def post_init_hook(env):
         new_type="selection",
         selection_migration_start_at=1,
         new_selection=(
-            "[('satisfait', 'Grand satisfaction'),"
-            "('insatisfait', 'Insatisfaction')]"
+            "[('satisfait', 'Grand satisfaction')," "('insatisfait', 'Insatisfaction')]"
         ),
     )
     db_column.update_column(
@@ -1420,9 +1414,7 @@ def post_init_hook(env):
         new_type="selection",
         is_hide_blacklist_list_view=True,
         # TODO add default pour autre
-        new_selection=(
-            "[('femme', 'Femme'),('homme', 'Homme'),('autre', 'Autre')]"
-        ),
+        new_selection=("[('femme', 'Femme'),('homme', 'Homme'),('autre', 'Autre')]"),
     )
     db_column.update_column(
         "tbl_membre",
@@ -2507,9 +2499,7 @@ def generate_rec_name_code_compute(
     ttype="char",
     update_rec_name=True,
 ):
-    model_name = env["code.generator.db.table"].search(
-        [("name", "=", tbl_name)]
-    )
+    model_name = env["code.generator.db.table"].search([("name", "=", tbl_name)])
     model_id = env["ir.model"].search([("model", "=", model_name.model_name)])
     if model_id:
         method_name = f"_compute_{new_field_name}"
@@ -2531,9 +2521,7 @@ def generate_rec_name_code_compute(
 
         # Compute all data
         # TODO don't compute if contain no data
-        record_ids = (
-            env[model_id.model].with_context(active_test=False).search([])
-        )
+        record_ids = env[model_id.model].with_context(active_test=False).search([])
         if record_ids:
             exec(str_code, {"self": record_ids})
 
@@ -2545,9 +2533,7 @@ def generate_rec_name_code_compute(
         elif type(api_depend) is str:
             item_decorator = f'("{api_depend}")'
         else:
-            _logger.warning(
-                f"Cannot support type '{type(api_depend)}' for api_depend."
-            )
+            _logger.warning(f"Cannot support type '{type(api_depend)}' for api_depend.")
             item_decorator = "()"
         decorator = f"@api.depends{item_decorator}"
 

@@ -49,24 +49,19 @@ def post_init_hook(env):
     value["uninstall_hook_feature_code_generator"] = True
 
     new_module_name = MODULE_NAME
-    if (
-        MODULE_NAME != "code_generator_demo"
-        and "code_generator_" in MODULE_NAME
-    ):
+    if MODULE_NAME != "code_generator_demo" and "code_generator_" in MODULE_NAME:
         if "code_generator_template" in MODULE_NAME:
             if value["enable_template_code_generator_demo"]:
-                new_module_name = f"code_generator_{MODULE_NAME[len('code_generator_template_'):]}"
+                new_module_name = (
+                    f"code_generator_{MODULE_NAME[len('code_generator_template_'):]}"
+                )
             else:
-                new_module_name = MODULE_NAME[
-                    len("code_generator_template_") :
-                ]
+                new_module_name = MODULE_NAME[len("code_generator_template_") :]
         else:
             new_module_name = MODULE_NAME[len("code_generator_") :]
         new_module_name = "auto_backup"
         value["template_module_name"] = new_module_name
-        value["template_module_path_generated_extension"] = (
-            "'..', 'OCA_server-tools'"
-        )
+        value["template_module_path_generated_extension"] = "'..', 'OCA_server-tools'"
     value["hook_constant_code"] = f'''MODULE_NAME = "{new_module_name}"'''
 
     code_generator_id = env["code.generator.module"].create([value])
@@ -103,9 +98,7 @@ def post_init_hook(env):
 
     # TODO bug, some times i18n is already generated, but need to force update
     if not os.path.isdir(i18n_path):
-        code_generator_writer.set_module_translator(
-            new_module_name, new_module_path
-        )
+        code_generator_writer.set_module_translator(new_module_name, new_module_path)
     else:
         code_generator_writer.copy_missing_file(
             new_module_name,

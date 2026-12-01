@@ -2,6 +2,7 @@ import base64
 import logging
 
 import werkzeug
+
 from odoo import http
 from odoo.http import request
 
@@ -9,9 +10,7 @@ _logger = logging.getLogger(__name__)
 
 
 class DemoPortalController(http.Controller):
-    @http.route(
-        "/new/demo_model_2_portal", type="http", auth="user", website=True
-    )
+    @http.route("/new/demo_model_2_portal", type="http", auth="user", website=True)
     def create_new_demo_model_2_portal(self, **kw):
         name = http.request.env.user.name
         demo_many2one_dst = http.request.env["demo.model.portal"].search([])
@@ -59,24 +58,16 @@ class DemoPortalController(http.Controller):
         if kw.get("name"):
             vals["name"] = kw.get("name")
 
-        if (
-            kw.get("demo_many2one_dst")
-            and kw.get("demo_many2one_dst").isdigit()
-        ):
+        if kw.get("demo_many2one_dst") and kw.get("demo_many2one_dst").isdigit():
             vals["demo_many2one_dst"] = int(kw.get("demo_many2one_dst"))
 
-        if (
-            kw.get("demo_many2one_src")
-            and kw.get("demo_many2one_src").isdigit()
-        ):
+        if kw.get("demo_many2one_src") and kw.get("demo_many2one_src").isdigit():
             vals["demo_many2one_src"] = int(kw.get("demo_many2one_src"))
 
         if kw.get("diagram_id") and kw.get("diagram_id").isdigit():
             vals["diagram_id"] = int(kw.get("diagram_id"))
 
-        new_demo_model_2_portal = (
-            request.env["demo.model_2.portal"].sudo().create(vals)
-        )
+        new_demo_model_2_portal = request.env["demo.model_2.portal"].sudo().create(vals)
         return werkzeug.utils.redirect(
             f"/my/demo_model_2_portal/{new_demo_model_2_portal.id}"
         )
@@ -114,9 +105,7 @@ class DemoPortalController(http.Controller):
             f"/my/demo_model_3_portal_diagram/{new_demo_model_3_portal_diagram.id}"
         )
 
-    @http.route(
-        "/new/demo_model_portal", type="http", auth="user", website=True
-    )
+    @http.route("/new/demo_model_portal", type="http", auth="user", website=True)
     def create_new_demo_model_portal(self, **kw):
         name = http.request.env.user.name
         default_demo_boolean = (
@@ -175,9 +164,7 @@ class DemoPortalController(http.Controller):
         else:
             default_demo_many2many = []
         demo_selection = (
-            http.request.env["demo.model.portal"]
-            ._fields["demo_selection"]
-            .selection
+            http.request.env["demo.model.portal"]._fields["demo_selection"].selection
         )
         default_demo_selection = (
             http.request.env["demo.model.portal"]
@@ -196,14 +183,10 @@ class DemoPortalController(http.Controller):
             .get("diagram_id")
         )
         default_xpos = (
-            http.request.env["demo.model.portal"]
-            .default_get(["xpos"])
-            .get("xpos")
+            http.request.env["demo.model.portal"].default_get(["xpos"]).get("xpos")
         )
         default_ypos = (
-            http.request.env["demo.model.portal"]
-            .default_get(["ypos"])
-            .get("ypos")
+            http.request.env["demo.model.portal"].default_get(["ypos"]).get("ypos")
         )
         return http.request.render(
             "demo_portal.portal_create_demo_model_portal",
@@ -245,13 +228,9 @@ class DemoPortalController(http.Controller):
             vals["name"] = kw.get("name")
 
         if kw.get("demo_binary"):
-            lst_file_demo_binary = request.httprequest.files.getlist(
-                "demo_binary"
-            )
+            lst_file_demo_binary = request.httprequest.files.getlist("demo_binary")
             if lst_file_demo_binary:
-                vals["demo_binary"] = base64.b64encode(
-                    lst_file_demo_binary[-1].read()
-                )
+                vals["demo_binary"] = base64.b64encode(lst_file_demo_binary[-1].read())
 
         if kw.get("demo_binary_image"):
             lst_file_demo_binary_image = request.httprequest.files.getlist(
@@ -315,8 +294,7 @@ class DemoPortalController(http.Controller):
 
         if kw.get("demo_many2many"):
             lst_value_demo_many2many = [
-                (4, int(a))
-                for a in request.httprequest.form.getlist("demo_many2many")
+                (4, int(a)) for a in request.httprequest.form.getlist("demo_many2many")
             ]
             vals["demo_many2many"] = lst_value_demo_many2many
 
@@ -339,9 +317,7 @@ class DemoPortalController(http.Controller):
             if ypos_value.isdigit():
                 vals["ypos"] = int(ypos_value)
 
-        new_demo_model_portal = (
-            request.env["demo.model.portal"].sudo().create(vals)
-        )
+        new_demo_model_portal = request.env["demo.model.portal"].sudo().create(vals)
         return werkzeug.utils.redirect(
             f"/my/demo_model_portal/{new_demo_model_portal.id}"
         )

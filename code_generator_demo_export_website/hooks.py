@@ -92,9 +92,7 @@ for website_menu in website_menu_ids:
 
     # ir.attachment
     # Documentation from code odoo/addons/web_editor/controllers/main.py
-    ir_attachment_model_id = env["ir.model"].search(
-        [("model", "=", "ir.attachment")]
-    )
+    ir_attachment_model_id = env["ir.model"].search([("model", "=", "ir.attachment")])
 
     lst_ir_attachment_field_name = [
         "name",
@@ -115,9 +113,7 @@ for website_menu in website_menu_ids:
     )
 
     # ir.ui.view
-    ir_ui_view_model_id = env["ir.model"].search(
-        [("model", "=", "ir.ui.view")]
-    )
+    ir_ui_view_model_id = env["ir.model"].search([("model", "=", "ir.ui.view")])
 
     lst_ir_ui_view_field_name = [
         "name",
@@ -135,9 +131,7 @@ for website_menu in website_menu_ids:
     )
 
     # website.page
-    website_page_model_id = env["ir.model"].search(
-        [("model", "=", "website.page")]
-    )
+    website_page_model_id = env["ir.model"].search([("model", "=", "website.page")])
 
     # apply whitelist
     lst_website_page_field_name = [
@@ -155,9 +149,7 @@ for website_menu in website_menu_ids:
     )
 
     # website.menu
-    website_menu_model_id = env["ir.model"].search(
-        [("model", "=", "website.menu")]
-    )
+    website_menu_model_id = env["ir.model"].search([("model", "=", "website.menu")])
     lst_ir_ui_view_field_name = [
         "name",
         "url",
@@ -216,9 +208,7 @@ for website_menu in website_menu_ids:
 
     lst_id_view = [
         b
-        for a in env["website.page"].search(
-            [("website_id", "in", lst_id_website)]
-        )
+        for a in env["website.page"].search([("website_id", "in", lst_id_website)])
         for b in a.view_id.ids
     ]
     website_menu_model_id.expression_export_data = (
@@ -228,8 +218,7 @@ for website_menu in website_menu_ids:
         f"('website_id', 'in', {lst_id_website})"
     )
     ir_ui_view_model_id.expression_export_data = (
-        f"['|', ('id', 'in', {lst_id_view}), ('name', '=like',"
-        " '%%.custom.%%.%%')]"
+        f"['|', ('id', 'in', {lst_id_view}), ('name', '=like'," " '%%.custom.%%.%%')]"
     )
     ir_attachment_model_id.expression_export_data = (
         f"['|', ('url', '=like', '%%.custom.%%.%%'), ('index_content',"

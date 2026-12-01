@@ -25,6 +25,5 @@ class OrganizationTypeFichier(models.Model):
         super(OrganizationTypeFichier, self)._compute_access_url()
         for organization_type_fichier in self:
             organization_type_fichier.access_url = (
-                "/my/organization_type_fichier/%s"
-                % organization_type_fichier.id
+                "/my/organization_type_fichier/%s" % organization_type_fichier.id
             )

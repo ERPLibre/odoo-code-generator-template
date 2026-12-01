@@ -10,8 +10,10 @@ try:
     from pdfminer.converter import PDFPageAggregator  # pylint: disable=W0404
     from pdfminer.layout import LAParams  # pylint: disable=W0404
     from pdfminer.pdfdocument import PDFDocument  # pylint: disable=W0404
-    from pdfminer.pdfinterp import PDFPageInterpreter  # pylint: disable=W0404
-    from pdfminer.pdfinterp import PDFResourceManager  # pylint: disable=W0404
+    from pdfminer.pdfinterp import (
+        PDFPageInterpreter,  # pylint: disable=W0404
+        PDFResourceManager,  # pylint: disable=W0404
+    )
     from pdfminer.pdfpage import PDFPage  # pylint: disable=W0404
     from pdfminer.pdfparser import PDFParser  # pylint: disable=W0404
 except ImportError:

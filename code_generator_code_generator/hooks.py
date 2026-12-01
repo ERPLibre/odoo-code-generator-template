@@ -15,9 +15,7 @@ def post_init_hook(env):
     short_name = MODULE_NAME.replace("_", " ").title()
 
     # Add code generator
-    categ_id = env["ir.module.category"].search(
-        [("name", "=", "Extra Tools")], limit=1
-    )
+    categ_id = env["ir.module.category"].search([("name", "=", "Extra Tools")], limit=1)
     value = {
         "shortdesc": short_name,
         "name": MODULE_NAME,
@@ -132,12 +130,10 @@ def post_init_hook(env):
             "ttype": "many2one",
         },
     }
-    model_code_generator_add_controller_wizard = (
-        code_generator_id.add_update_model(
-            model_model,
-            model_name,
-            dct_field=dct_field,
-        )
+    model_code_generator_add_controller_wizard = code_generator_id.add_update_model(
+        model_model,
+        model_name,
+        dct_field=dct_field,
     )
 
     # Add/Update Code Generator Add Model Wizard
@@ -173,8 +169,7 @@ def post_init_hook(env):
 Nomenclator to export data.""",
             "required": True,
             "selection": (
-                "[('inherit', 'Inherit Model'), ('nomenclator',"
-                " 'Nomenclator')]"
+                "[('inherit', 'Inherit Model'), ('nomenclator'," " 'Nomenclator')]"
             ),
             "ttype": "selection",
         },
@@ -183,9 +178,7 @@ Nomenclator to export data.""",
             "help": """When whitelist, all selected fields will be added.
 When blacklist, all selected fields will be ignored.""",
             "required": True,
-            "selection": (
-                "[('blacklist', 'Blacklist'), ('whitelist', 'Whitelist')]"
-            ),
+            "selection": ("[('blacklist', 'Blacklist'), ('whitelist', 'Whitelist')]"),
             "ttype": "selection",
         },
         "user_id": {
@@ -313,12 +306,10 @@ When blacklist, all selected fields will be ignored.""",
             "ttype": "many2one",
         },
     }
-    model_code_generator_generate_views_wizard = (
-        code_generator_id.add_update_model(
-            model_model,
-            model_name,
-            dct_field=dct_field,
-        )
+    model_code_generator_generate_views_wizard = code_generator_id.add_update_model(
+        model_model,
+        model_name,
+        dct_field=dct_field,
     )
 
     # Add/Update Code Generator Ir Model Dependency
@@ -331,12 +322,10 @@ When blacklist, all selected fields will be ignored.""",
             "ttype": "many2one",
         },
     }
-    model_code_generator_ir_model_dependency = (
-        code_generator_id.add_update_model(
-            model_model,
-            model_name,
-            dct_field=dct_field,
-        )
+    model_code_generator_ir_model_dependency = code_generator_id.add_update_model(
+        model_model,
+        model_name,
+        dct_field=dct_field,
     )
 
     # Add/Update Code Generator Ir Model Fields
@@ -559,12 +548,10 @@ When blacklist, all selected fields will be ignored.""",
             "ttype": "integer",
         },
     }
-    model_code_generator_model_code_import = (
-        code_generator_id.add_update_model(
-            model_model,
-            model_name,
-            dct_field=dct_field,
-        )
+    model_code_generator_model_code_import = code_generator_id.add_update_model(
+        model_model,
+        model_name,
+        dct_field=dct_field,
     )
 
     # Add/Update Code Generator Module
@@ -612,8 +599,7 @@ When blacklist, all selected fields will be ignored.""",
         "disable_fix_code_generator_sequence": {
             "field_description": "Disable fix sequence",
             "help": (
-                "Don't force sequence of model in view, if True, always"
-                " auto mode."
+                "Don't force sequence of model in view, if True, always" " auto mode."
             ),
             "ttype": "boolean",
         },
@@ -655,8 +641,7 @@ When blacklist, all selected fields will be ignored.""",
         "enable_template_code_generator_demo": {
             "field_description": "Functions code generator demo",
             "help": (
-                "Support help to use code generator with functionality"
-                " variables."
+                "Support help to use code generator with functionality" " variables."
             ),
             "ttype": "boolean",
         },
@@ -726,8 +711,7 @@ When blacklist, all selected fields will be ignored.""",
         "ignore_fields": {
             "field_description": "Ignored field",
             "help": (
-                "Ignore field when enable_sync_template, use ; to separate"
-                " field."
+                "Ignore field when enable_sync_template, use ; to separate" " field."
             ),
             "ttype": "char",
         },
@@ -795,10 +779,7 @@ When blacklist, all selected fields will be ignored.""",
         },
         "post_init_hook_feature_general_conf": {
             "field_description": "General conf post_init_hook",
-            "help": (
-                "Add code to update general configurations on"
-                " post_init_hook."
-            ),
+            "help": ("Add code to update general configurations on" " post_init_hook."),
             "ttype": "boolean",
         },
         "post_init_hook_show": {
@@ -811,10 +792,7 @@ When blacklist, all selected fields will be ignored.""",
         },
         "pre_init_hook_feature_general_conf": {
             "field_description": "General conf pre_init_hook",
-            "help": (
-                "Add code to update general configurations on"
-                " pre_init_hook."
-            ),
+            "help": ("Add code to update general configurations on" " pre_init_hook."),
             "ttype": "boolean",
         },
         "pre_init_hook_show": {
@@ -865,9 +843,7 @@ When blacklist, all selected fields will be ignored.""",
             "ttype": "char",
         },
         "template_generate_website_enable_javascript": {
-            "field_description": (
-                "Template Generate Website Enable Javascript"
-            ),
+            "field_description": ("Template Generate Website Enable Javascript"),
             "ttype": "boolean",
         },
         "template_generate_website_snippet_controller_feature": {
@@ -875,9 +851,7 @@ When blacklist, all selected fields will be ignored.""",
             "ttype": "char",
         },
         "template_generate_website_snippet_generic_model": {
-            "field_description": (
-                "website snippet feature with generic model"
-            ),
+            "field_description": ("website snippet feature with generic model"),
             "help": (
                 "Separate model name by ';' to create a list. Will"
                 " generate field of all this model."
@@ -895,18 +869,12 @@ When blacklist, all selected fields will be ignored.""",
         },
         "template_inherit_model_name": {
             "field_description": "Functions models inherit",
-            "help": (
-                "Add model from list, separate by ';' and generate"
-                " template."
-            ),
+            "help": ("Add model from list, separate by ';' and generate" " template."),
             "ttype": "char",
         },
         "template_model_name": {
             "field_description": "Functions models",
-            "help": (
-                "Add model from list, separate by ';' and generate"
-                " template."
-            ),
+            "help": ("Add model from list, separate by ';' and generate" " template."),
             "ttype": "char",
         },
         "template_module_id": {
@@ -924,12 +892,9 @@ When blacklist, all selected fields will be ignored.""",
             "ttype": "char",
         },
         "template_module_path_generated_extension": {
-            "field_description": (
-                "Path of os.path value to generated path module"
-            ),
+            "field_description": ("Path of os.path value to generated path module"),
             "help": (
-                "Add parameters of os.path directory where module is"
-                " generated."
+                "Add parameters of os.path directory where module is" " generated."
             ),
             "ttype": "char",
         },
@@ -948,10 +913,7 @@ When blacklist, all selected fields will be ignored.""",
         },
         "uninstall_hook_feature_general_conf": {
             "field_description": "General conf uninstall_hook",
-            "help": (
-                "Add code to update general configurations on"
-                " uninstall_hook."
-            ),
+            "help": ("Add code to update general configurations on" " uninstall_hook."),
             "ttype": "boolean",
         },
         "uninstall_hook_show": {
@@ -1033,12 +995,10 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
             "ttype": "selection",
         },
     }
-    model_code_generator_module_dependency = (
-        code_generator_id.add_update_model(
-            model_model,
-            model_name,
-            dct_field=dct_field,
-        )
+    model_code_generator_module_dependency = code_generator_id.add_update_model(
+        model_model,
+        model_name,
+        dct_field=dct_field,
     )
 
     # Add/Update Code Generator Module External Dependency
@@ -1389,9 +1349,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         },
         "options": {
             "field_description": "Options",
-            "help": (
-                "More option for this item, usually manage by Javascript."
-            ),
+            "help": ("More option for this item, usually manage by Javascript."),
             "ttype": "char",
         },
         "parent_id": {
@@ -1463,9 +1421,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         "type": {
             "field_description": "Type",
             "help": "Statistique type.",
-            "selection": (
-                "[('row', 'Row'), ('col', 'Col'), ('measure', 'Measure')]"
-            ),
+            "selection": ("[('row', 'Row'), ('col', 'Col'), ('measure', 'Measure')]"),
             "ttype": "selection",
         },
         "widget": {
@@ -1735,9 +1691,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         },
         "usage": {
             "field_description": "Action Usage",
-            "help": (
-                "Used to filter menu and home actions from the user form."
-            ),
+            "help": ("Used to filter menu and home actions from the user form."),
             "ttype": "char",
         },
         "view_id": {
@@ -1917,8 +1871,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
             ),
             "required": True,
             "selection": (
-                "[('qweb-html', 'HTML'), ('qweb-pdf', 'PDF'),"
-                " ('qweb-text', 'Text')]"
+                "[('qweb-html', 'HTML'), ('qweb-pdf', 'PDF')," " ('qweb-text', 'Text')]"
             ),
             "ttype": "selection",
         },
@@ -1949,8 +1902,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         "activity_date_deadline_range_type": {
             "field_description": "Due type",
             "selection": (
-                "[('days', 'Days'), ('weeks', 'Weeks'), ('months',"
-                " 'Months')]"
+                "[('days', 'Days'), ('weeks', 'Weeks'), ('months'," " 'Months')]"
             ),
             "ttype": "selection",
         },
@@ -2066,8 +2018,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         "is_code_generator": {
             "field_description": "Is Code Generator",
             "help": (
-                "Do a link with code generator to show associate actions"
-                " server"
+                "Do a link with code generator to show associate actions" " server"
             ),
             "ttype": "boolean",
         },
@@ -2196,8 +2147,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         "blacklist_all_ir_ui_view": {
             "field_description": "Blacklist All Ir Ui View",
             "help": (
-                "Enable to exclude this model from automatic ir.ui.view"
-                " generate."
+                "Enable to exclude this model from automatic ir.ui.view" " generate."
             ),
             "ttype": "boolean",
         },
@@ -2273,9 +2223,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         },
         "enable_activity": {
             "field_description": "Enable Activity",
-            "help": (
-                "Will add chatter and activity to this model in form view."
-            ),
+            "help": ("Will add chatter and activity to this model in form view."),
             "ttype": "boolean",
         },
         "expression_export_data": {
@@ -2310,9 +2258,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         },
         "is_mail_thread": {
             "field_description": "Mail Thread",
-            "help": (
-                "Whether this model supports messages and notifications."
-            ),
+            "help": ("Whether this model supports messages and notifications."),
             "ttype": "boolean",
         },
         "m2o_inherit_py_class": {
@@ -2343,8 +2289,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         "menu_name_keep_application": {
             "field_description": "Menu Name Keep Application",
             "help": (
-                "When generate menu name, do we keep application name in"
-                " item name?"
+                "When generate menu name, do we keep application name in" " item name?"
             ),
             "ttype": "boolean",
         },
@@ -2363,10 +2308,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         },
         "modules": {
             "field_description": "In Apps",
-            "help": (
-                "List of modules in which the object is defined or"
-                " inherited"
-            ),
+            "help": ("List of modules in which the object is defined or" " inherited"),
             "ttype": "char",
         },
         "nomenclator": {
@@ -2377,23 +2319,18 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         "order": {
             "field_description": "Order",
             "help": (
-                "Change order to show the data from the model, like"
-                " orderby in SQL."
+                "Change order to show the data from the model, like" " orderby in SQL."
             ),
             "ttype": "char",
         },
         "rec_name": {
             "field_description": "Rec Name",
-            "help": (
-                "Will be the field name to use when show the generic name."
-            ),
+            "help": ("Will be the field name to use when show the generic name."),
             "ttype": "char",
         },
         "state": {
             "field_description": "Type",
-            "selection": (
-                "[('manual', 'Custom Object'), ('base', 'Base Object')]"
-            ),
+            "selection": ("[('manual', 'Custom Object'), ('base', 'Base Object')]"),
             "ttype": "selection",
         },
         "transient": {
@@ -2441,9 +2378,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         },
         "model_state": {
             "field_description": "Type",
-            "selection": (
-                "[('manual', 'Custom Object'), ('base', 'Base Object')]"
-            ),
+            "selection": ("[('manual', 'Custom Object'), ('base', 'Base Object')]"),
             "ttype": "selection",
         },
         "module": {
@@ -2475,8 +2410,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         "code_generator_calendar_view_sequence": {
             "field_description": "calendar view sequence",
             "help": (
-                "Sequence to write this field in calendar view from Code"
-                " Generator."
+                "Sequence to write this field in calendar view from Code" " Generator."
             ),
             "ttype": "integer",
         },
@@ -2496,40 +2430,33 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         "code_generator_graph_view_sequence": {
             "field_description": "graph view sequence",
             "help": (
-                "Sequence to write this field in graph view from Code"
-                " Generator."
+                "Sequence to write this field in graph view from Code" " Generator."
             ),
             "ttype": "integer",
         },
         "code_generator_kanban_view_sequence": {
             "field_description": "Kanban view sequence",
             "help": (
-                "Sequence to write this field in kanban view from Code"
-                " Generator."
+                "Sequence to write this field in kanban view from Code" " Generator."
             ),
             "ttype": "integer",
         },
         "code_generator_pivot_view_sequence": {
             "field_description": "pivot view sequence",
             "help": (
-                "Sequence to write this field in pivot view from Code"
-                " Generator."
+                "Sequence to write this field in pivot view from Code" " Generator."
             ),
             "ttype": "integer",
         },
         "code_generator_search_sequence": {
             "field_description": "Search sequence",
-            "help": (
-                "Sequence to write this field in search from Code"
-                " Generator."
-            ),
+            "help": ("Sequence to write this field in search from Code" " Generator."),
             "ttype": "integer",
         },
         "code_generator_search_view_sequence": {
             "field_description": "search view sequence",
             "help": (
-                "Sequence to write this field in search view from Code"
-                " Generator."
+                "Sequence to write this field in search view from Code" " Generator."
             ),
             "ttype": "integer",
         },
@@ -2541,8 +2468,7 @@ action = {"type": "ir.actions.act_url", "target": "self", "url": "/code_generato
         "code_generator_list_view_sequence": {
             "field_description": "List view sequence",
             "help": (
-                "Sequence to write this field in list view from Code"
-                " Generator."
+                "Sequence to write this field in list view from Code" " Generator."
             ),
             "ttype": "integer",
         },
@@ -2721,10 +2647,7 @@ name, partner_id.name""",
         },
         "is_code_generator": {
             "field_description": "Is Code Generator",
-            "help": (
-                "Do a link with code generator to show associate model"
-                " fields"
-            ),
+            "help": ("Do a link with code generator to show associate model" " fields"),
             "ttype": "boolean",
         },
         "is_date_end_view": {
@@ -2740,38 +2663,28 @@ name, partner_id.name""",
         "is_hide_blacklist_calendar_view": {
             "field_description": "Hide in blacklist calendar view",
             "help": (
-                "Hide from view when field is blacklisted. View calendar"
-                " only."
+                "Hide from view when field is blacklisted. View calendar" " only."
             ),
             "ttype": "boolean",
         },
         "is_hide_blacklist_form_view": {
             "field_description": "Hide in blacklist form view",
-            "help": (
-                "Hide from view when field is blacklisted. View form only."
-            ),
+            "help": ("Hide from view when field is blacklisted. View form only."),
             "ttype": "boolean",
         },
         "is_hide_blacklist_graph_view": {
             "field_description": "Hide in blacklist graph view",
-            "help": (
-                "Hide from view when field is blacklisted. View graph" " only."
-            ),
+            "help": ("Hide from view when field is blacklisted. View graph" " only."),
             "ttype": "boolean",
         },
         "is_hide_blacklist_kanban_view": {
             "field_description": "Hide in blacklist kanban view",
-            "help": (
-                "Hide from view when field is blacklisted. View kanban"
-                " only."
-            ),
+            "help": ("Hide from view when field is blacklisted. View kanban" " only."),
             "ttype": "boolean",
         },
         "is_hide_blacklist_list_view": {
             "field_description": "Hide in blacklist list view",
-            "help": (
-                "Hide from view when field is blacklisted. View list only."
-            ),
+            "help": ("Hide from view when field is blacklisted. View list only."),
             "ttype": "boolean",
         },
         "is_hide_blacklist_model_inherit": {
@@ -2781,17 +2694,12 @@ name, partner_id.name""",
         },
         "is_hide_blacklist_pivot_view": {
             "field_description": "Hide in blacklist pivot view",
-            "help": (
-                "Hide from view when field is blacklisted. View pivot" " only."
-            ),
+            "help": ("Hide from view when field is blacklisted. View pivot" " only."),
             "ttype": "boolean",
         },
         "is_hide_blacklist_search_view": {
             "field_description": "Hide in blacklist search view",
-            "help": (
-                "Hide from view when field is blacklisted. View search"
-                " only."
-            ),
+            "help": ("Hide from view when field is blacklisted. View search" " only."),
             "ttype": "boolean",
         },
         "is_show_whitelist_calendar_view": {
@@ -2905,8 +2813,7 @@ name, partner_id.name""",
         "relation": {
             "field_description": "Object Relation",
             "help": (
-                "For relationship fields, the technical name of the target"
-                " model"
+                "For relationship fields, the technical name of the target" " model"
             ),
             "ttype": "char",
         },
@@ -2955,9 +2862,7 @@ name, partner_id.name""",
         "state": {
             "field_description": "Type",
             "required": True,
-            "selection": (
-                "[('manual', 'Custom Field'), ('base', 'Base Field')]"
-            ),
+            "selection": ("[('manual', 'Custom Field'), ('base', 'Base Field')]"),
             "ttype": "selection",
         },
         "store": {
@@ -3307,9 +3212,7 @@ name, partner_id.name""",
         },
         "is_code_generator": {
             "field_description": "Is Code Generator",
-            "help": (
-                "Do a link with code generator to show associate" " ir.ui.view"
-            ),
+            "help": ("Do a link with code generator to show associate" " ir.ui.view"),
             "ttype": "boolean",
         },
         "is_hide_blacklist_write_view": {
@@ -3320,8 +3223,7 @@ name, partner_id.name""",
         "is_show_whitelist_write_view": {
             "field_description": ("Show in whitelist when writing code view"),
             "help": (
-                "If a field in model is in whitelist, all is not will be"
-                " hide. "
+                "If a field in model is in whitelist, all is not will be" " hide. "
             ),
             "ttype": "boolean",
         },
@@ -3349,8 +3251,7 @@ actual arch.
 """,
             "required": True,
             "selection": (
-                "[('primary', 'Base view'), ('extension', 'Extension"
-                " View')]"
+                "[('primary', 'Base view'), ('extension', 'Extension" " View')]"
             ),
             "ttype": "selection",
         },
@@ -3419,17 +3320,13 @@ actual arch.
             "ttype": "boolean",
         },
         "auth_signup_template_user_id": {
-            "field_description": (
-                "Template user for new users created through signup"
-            ),
+            "field_description": ("Template user for new users created through signup"),
             "relation": "res.users",
             "ttype": "many2one",
         },
         "auth_signup_uninvited": {
             "field_description": "Customer Account",
-            "selection": (
-                "[('b2b', 'On invitation'), ('b2c', 'Free sign up')]"
-            ),
+            "selection": ("[('b2b', 'On invitation'), ('b2c', 'Free sign up')]"),
             "ttype": "selection",
         },
         "binary_max_size": {
@@ -3712,9 +3609,7 @@ actual arch.
             "ttype": "boolean",
         },
         "module_auth_oauth": {
-            "field_description": (
-                "Use external authentication providers (OAuth)"
-            ),
+            "field_description": ("Use external authentication providers (OAuth)"),
             "ttype": "boolean",
         },
         "module_base_gengo": {
@@ -3729,8 +3624,7 @@ actual arch.
         },
         "module_google_calendar": {
             "field_description": (
-                "Allow the users to synchronize their calendar  with"
-                " Google Calendar"
+                "Allow the users to synchronize their calendar  with" " Google Calendar"
             ),
             "ttype": "boolean",
         },

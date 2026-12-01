@@ -40,6 +40,5 @@ class OrganizationPointService(models.Model):
         super(OrganizationPointService, self)._compute_access_url()
         for organization_point_service in self:
             organization_point_service.access_url = (
-                "/my/organization_point_service/%s"
-                % organization_point_service.id
+                "/my/organization_point_service/%s" % organization_point_service.id
             )

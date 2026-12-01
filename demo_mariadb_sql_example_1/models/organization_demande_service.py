@@ -43,6 +43,5 @@ class OrganizationDemandeService(models.Model):
         super(OrganizationDemandeService, self)._compute_access_url()
         for organization_demande_service in self:
             organization_demande_service.access_url = (
-                "/my/organization_demande_service/%s"
-                % organization_demande_service.id
+                "/my/organization_demande_service/%s" % organization_demande_service.id
             )

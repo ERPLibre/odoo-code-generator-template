@@ -41,8 +41,7 @@ class OrganizationDroitsAdmin(models.Model):
         super(OrganizationDroitsAdmin, self)._compute_access_url()
         for organization_droits_admin in self:
             organization_droits_admin.access_url = (
-                "/my/organization_droits_admin/%s"
-                % organization_droits_admin.id
+                "/my/organization_droits_admin/%s" % organization_droits_admin.id
             )
 
     @api.depends("membre")

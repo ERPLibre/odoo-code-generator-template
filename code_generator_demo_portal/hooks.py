@@ -137,8 +137,7 @@ def post_init_hook(env):
         "demo_selection": {
             "field_description": "Selection demo",
             "selection": (
-                "[('test1', 'Test 1'), ('test2', 'Test 2'), ('test3',"
-                " 'Test 3')]"
+                "[('test1', 'Test 1'), ('test2', 'Test 2'), ('test3'," " 'Test 3')]"
             ),
             "ttype": "selection",
         },

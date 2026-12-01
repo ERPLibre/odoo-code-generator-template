@@ -19,6 +19,5 @@ class OrganizationRevenuFamilial(models.Model):
         super(OrganizationRevenuFamilial, self)._compute_access_url()
         for organization_revenu_familial in self:
             organization_revenu_familial.access_url = (
-                "/my/organization_revenu_familial/%s"
-                % organization_revenu_familial.id
+                "/my/organization_revenu_familial/%s" % organization_revenu_familial.id
             )
