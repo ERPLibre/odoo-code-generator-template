@@ -261,20 +261,6 @@ demo_model_2_portal.access_url = (
     lst_depend_model = ["portal.mixin"]
     dct_model = {
         "description": "demo_model_3_portal_diagram",
-        "diagram_arrow_dst_field": "demo_many2one_dst",
-        "diagram_arrow_label": "['name']",
-        "diagram_arrow_object": "demo.model_2.portal",
-        "diagram_arrow_src_field": "demo_many2one_src",
-        "diagram_label_string": (
-            "Caution, all modification is live. Diagram model:"
-            " demo.model_3.portal.diagram, node model: demo.model.portal"
-            " and arrow model: demo.model_2.portal"
-        ),
-        "diagram_node_form_view_ref": "demo_model_portal_view_form",
-        "diagram_node_object": "demo.model.portal",
-        "diagram_node_shape_field": "rectangle:True",
-        "diagram_node_xpos_field": "xpos",
-        "diagram_node_ypos_field": "ypos",
         "menu_name_keep_application": True,
     }
     dct_field = {
