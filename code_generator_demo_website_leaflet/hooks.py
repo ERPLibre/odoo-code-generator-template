@@ -319,7 +319,7 @@ def post_init_hook(env):
     if field_x_name:
         field_x_name.unlink()
 
-    lst_view_tree_model = [
+    lst_view_list_model = [
         model_map_feature_id.id,
         model_category_id.id,
         model_map_id.id,
@@ -338,7 +338,7 @@ def post_init_hook(env):
             "all_model": False,
             "enable_generate_website_leaflet": True,
             "enable_generate_geoengine": True,
-            "selected_model_tree_view_ids": [(6, 0, lst_view_tree_model)],
+            "selected_model_list_view_ids": [(6, 0, lst_view_list_model)],
             "selected_model_form_view_ids": [(6, 0, lst_view_form_model)],
         }
     )
