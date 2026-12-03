@@ -9,17 +9,17 @@
                     <field name="active" invisible="1" />
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
                     <div class="oe_title">
-                        <label for="category_id" class="oe_edit_only" />
+                        <label for="name" class="oe_edit_only" />
                         <h1>
-                            <field name="category_id" />
+                            <field name="name" />
                         </h1>
                     </div>
                     <group>
+                        <field name="category_id" />
                         <field name="geo_line" widget="geo_edit_map" />
                         <field name="geo_point" widget="geo_edit_map" />
                         <field name="geo_polygon" widget="geo_edit_map" />
                         <field name="html_text" />
-                        <field name="name" />
                         <field name="open_popup" />
                         <field name="type" />
                     </group>
