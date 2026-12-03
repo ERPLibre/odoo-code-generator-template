@@ -14,6 +14,10 @@ def post_init_hook(env):
         value1 = {
             "name": "test1",
             "description": "Description 1",
+            # An explicit value keeps test1 unassigned: without it,
+            # helpdesk_mgmt's default_get assigns the current user when the
+            # company enables automatic assignment, its default
+            "user_id": False,
         }
         ticket1 = env[model_name].create(value1)
         value2 = {
