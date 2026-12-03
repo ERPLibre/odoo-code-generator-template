@@ -37,7 +37,7 @@ def post_init_hook(env):
     # TODO HUMAN: enable your functionality to generate
     value["enable_template_code_generator_demo"] = False
     value["template_model_name"] = (
-        "demo.model.portal; demo.model_2.portal;" " demo.model_3.portal.diagram"
+        "demo.model.portal; demo.model_2.portal; demo.model_3.portal.diagram"
     )
     value["template_inherit_model_name"] = ""
     value["enable_template_wizard_view"] = True
