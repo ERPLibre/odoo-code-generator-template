@@ -8,9 +8,10 @@
     "application": True,
     "depends": ["website"],
     "data": ["views/snippets.xml"],
-    "website.assets_frontend": [
-        "demo_website_snippet/static/src/scss/demo_website_snippet.scss",
-        "demo_website_snippet/static/src/js/website.demo_website_snippet.animation.js",
-    ],
+    "assets": {
+        "web.assets_frontend": [
+            "demo_website_snippet/static/src/scss/demo_website_snippet.scss"
+        ],
+    },
     "installable": True,
 }
