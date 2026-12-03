@@ -92,7 +92,7 @@ def post_init_hook(env):
         },
         "demo_char": {
             "field_description": "Char demo",
-            "track_visibility": "onchange",
+            "tracking": True,
             "ttype": "char",
         },
         "demo_date": {
@@ -222,7 +222,7 @@ demo_model_portal.access_url = (
         },
         "name": {
             "field_description": "Name",
-            "track_visibility": "onchange",
+            "tracking": True,
             "ttype": "char",
         },
     }
