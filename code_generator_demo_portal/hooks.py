@@ -50,7 +50,7 @@ def post_init_hook(env):
     code_generator_id = env["code.generator.module"].create([value])
 
     # Add dependencies
-    lst_depend_module = ["mail", "portal", "website"]
+    lst_depend_module = ["mail", "portal", "web_timeline", "website"]
     code_generator_id.add_module_dependency(lst_depend_module)
 
     # Generate snippet
@@ -66,11 +66,7 @@ def post_init_hook(env):
     # Add/Update Demo Model Portal
     model_model = "demo.model.portal"
     model_name = "demo_model_portal"
-    lst_depend_model = [
-        "mail.thread",
-        "mail.activity.mixin",
-        "portal.mixin",
-    ]
+    lst_depend_model = ["mail.thread", "mail.activity.mixin", "portal.mixin"]
     dct_model = {
         "description": "demo_model_portal",
         "enable_activity": True,
@@ -129,9 +125,7 @@ def post_init_hook(env):
         },
         "demo_selection": {
             "field_description": "Selection demo",
-            "selection": (
-                "[('test1', 'Test 1'), ('test2', 'Test 2'), ('test3'," " 'Test 3')]"
-            ),
+            "selection": "[('test1', 'Test 1'), ('test2', 'Test 2'), ('test3', 'Test 3')]",
             "ttype": "selection",
         },
         "demo_text": {
@@ -184,11 +178,7 @@ for demo_model_portal in self:
     # Add/Update Demo Model 2 Portal
     model_model = "demo.model_2.portal"
     model_name = "demo_model_2_portal"
-    lst_depend_model = [
-        "mail.thread",
-        "mail.activity.mixin",
-        "portal.mixin",
-    ]
+    lst_depend_model = ["mail.thread", "mail.activity.mixin", "portal.mixin"]
     dct_model = {
         "description": "demo_model_2_portal",
         "enable_activity": True,
@@ -325,8 +315,7 @@ for demo_model_2_portal in self:
 super(DemoModel3PortalDiagram, self)._compute_access_url()
 for demo_model_3_portal_diagram in self:
     demo_model_3_portal_diagram.access_url = (
-        "/my/demo_model_3_portal_diagram/%s"
-        % demo_model_3_portal_diagram.id
+        "/my/demo_model_3_portal_diagram/%s" % demo_model_3_portal_diagram.id
     )""",
                 "name": "_compute_access_url",
                 "param": "self",
@@ -340,12 +329,14 @@ for demo_model_3_portal_diagram in self:
     # Generate view
     # Action generate view
     wizard_view = env["code.generator.generate.views.wizard"].create(
-        {
-            "code_generator_id": code_generator_id.id,
-            "enable_generate_all": False,
-            "enable_generate_portal": True,
-            "portal_enable_create": True,
-        }
+        [
+            {
+                "code_generator_id": code_generator_id.id,
+                "enable_generate_all": False,
+                "enable_generate_portal": True,
+                "portal_enable_create": True,
+            }
+        ]
     )
 
     wizard_view.button_generate_views()
