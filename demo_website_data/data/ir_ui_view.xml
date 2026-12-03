@@ -3,7 +3,7 @@
     <data noupdate="1">
         <record id="ir_ui_view_home" model="ir.ui.view">
             <field name="arch" type="xml">
-                <t name="Homepage" t-name="website.homepage1">
+                <t name="Homepage" t-name="website.homepage">
                     <t t-call="website.layout">
                         <t t-set="pageName" t-value="'homepage'" />
                         <div id="wrap" class="oe_structure oe_empty" />
