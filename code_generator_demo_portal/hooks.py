@@ -127,11 +127,6 @@ def post_init_hook(env):
             "field_description": "Integer demo",
             "ttype": "integer",
         },
-        "demo_many2many": {
-            "field_description": "Many2many demo",
-            "relation": "demo.model_2.portal",
-            "ttype": "many2many",
-        },
         "demo_selection": {
             "field_description": "Selection demo",
             "selection": (
@@ -142,11 +137,6 @@ def post_init_hook(env):
         "demo_text": {
             "field_description": "Text demo",
             "ttype": "text",
-        },
-        "diagram_id": {
-            "field_description": "Diagram",
-            "relation": "demo.model_3.portal.diagram",
-            "ttype": "many2one",
         },
         "name": {
             "field_description": "Name",
@@ -215,11 +205,6 @@ demo_model_portal.access_url = (
             "relation": "demo.model.portal",
             "ttype": "many2one",
         },
-        "diagram_id": {
-            "field_description": "Diagram",
-            "relation": "demo.model_3.portal.diagram",
-            "ttype": "many2one",
-        },
         "name": {
             "field_description": "Name",
             "tracking": True,
@@ -275,9 +260,15 @@ demo_model_2_portal.access_url = (
         lst_depend_model=lst_depend_model,
     )
 
-    # Added one2many field, many2one need to be create before add one2many
+    # Added once every model exists: a one2many needs its many2one,
+    # a relational field its comodel
     model_model = "demo.model.portal"
     dct_field = {
+        "demo_many2many": {
+            "field_description": "Many2many demo",
+            "ttype": "many2many",
+            "relation": "demo.model_2.portal",
+        },
         "demo_one2many_dst": {
             "field_description": "One2Many demo dst",
             "ttype": "one2many",
@@ -289,6 +280,21 @@ demo_model_2_portal.access_url = (
             "ttype": "one2many",
             "relation": "demo.model_2.portal",
             "relation_field": "demo_many2one_src",
+        },
+        "diagram_id": {
+            "field_description": "Diagram",
+            "ttype": "many2one",
+            "relation": "demo.model_3.portal.diagram",
+        },
+    }
+    code_generator_id.add_update_model_one2many(model_model, dct_field)
+
+    model_model = "demo.model_2.portal"
+    dct_field = {
+        "diagram_id": {
+            "field_description": "Diagram",
+            "ttype": "many2one",
+            "relation": "demo.model_3.portal.diagram",
         },
     }
     code_generator_id.add_update_model_one2many(model_model, dct_field)
