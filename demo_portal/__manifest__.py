@@ -22,7 +22,11 @@
         "views/snippets.xml",
     ],
     "assets": {
-        "web.assets_frontend": ["demo_portal/static/src/scss/demo_portal.scss"],
+        "web.assets_frontend": [
+            "demo_portal/static/src/js/portal.demo_portal.js",
+            "demo_portal/static/src/js/website.demo_portal.animation.js",
+            "demo_portal/static/src/scss/demo_portal.scss",
+        ],
     },
     "installable": True,
 }
