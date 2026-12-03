@@ -51,7 +51,7 @@
         </field>
     </record>
 
-    <record id="demo_model_internal_view_tree" model="ir.ui.view">
+    <record id="demo_model_internal_view_list" model="ir.ui.view">
         <field name="name">demo_model_internal_tree</field>
         <field name="model">demo.model.internal</field>
         <field name="inherit_id" ref="demo_internal.demo_model_internal_view_tree" />
