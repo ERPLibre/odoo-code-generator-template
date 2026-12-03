@@ -125,9 +125,7 @@ class TestDbBackup(common.TransactionCase):
         rec_id = self.new_record("local")
         filename = rec_id.filename(datetime.now())
         rec_id.action_backup()
-        generated_backup = [
-            f for f in os.listdir(rec_id.folder) if f >= filename
-        ]
+        generated_backup = [f for f in os.listdir(rec_id.folder) if f >= filename]
         self.assertEqual(1, len(generated_backup))
 
     def test_action_backup_local_cleanup(self):
@@ -137,16 +135,12 @@ class TestDbBackup(common.TransactionCase):
         old_date = datetime.now() - timedelta(days=3)
         filename = rec_id.filename(old_date)
         rec_id.action_backup()
-        generated_backup = [
-            f for f in os.listdir(rec_id.folder) if f >= filename
-        ]
+        generated_backup = [f for f in os.listdir(rec_id.folder) if f >= filename]
         self.assertEqual(2, len(generated_backup))
 
         filename = rec_id.filename(datetime.now())
         rec_id.action_backup()
-        generated_backup = [
-            f for f in os.listdir(rec_id.folder) if f >= filename
-        ]
+        generated_backup = [f for f in os.listdir(rec_id.folder) if f >= filename]
         self.assertEqual(1, len(generated_backup))
 
     def test_action_backup_sftp_mkdirs(self):
@@ -176,9 +170,7 @@ class TestDbBackup(common.TransactionCase):
             with self.patch_filtered_sftp(rec_id):
                 conn = rec_id.sftp_connection().__enter__()
                 rec_id.action_backup()
-                conn.open.assert_called_once_with(
-                    assets["os"].path.join(), "wb"
-                )
+                conn.open.assert_called_once_with(assets["os"].path.join(), "wb")
 
     def test_action_backup_all_search(self):
         """It should search all records"""

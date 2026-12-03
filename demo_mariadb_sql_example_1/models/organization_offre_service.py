@@ -88,6 +88,5 @@ class OrganizationOffreService(models.Model):
         super(OrganizationOffreService, self)._compute_access_url()
         for organization_offre_service in self:
             organization_offre_service.access_url = (
-                "/my/organization_offre_service/%s"
-                % organization_offre_service.id
+                "/my/organization_offre_service/%s" % organization_offre_service.id
             )

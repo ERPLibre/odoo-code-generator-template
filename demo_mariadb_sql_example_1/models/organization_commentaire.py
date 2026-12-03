@@ -38,9 +38,7 @@ class OrganizationCommentaire(models.Model):
         string="Confidentialité",
     )
 
-    consulter_organization = fields.Boolean(
-        string="Consulté par une Organization"
-    )
+    consulter_organization = fields.Boolean(string="Consulté par une Organization")
 
     consulter_reseau = fields.Boolean(string="Consulté par le Réseau")
 

@@ -24,20 +24,22 @@ def post_init_hook(env):
 
     # Generate view
     wizard_view = env["code.generator.generate.views.wizard"].create(
-        [{
-            "code_generator_id": code_generator_id.id,
-            "enable_generate_all": False,
-            "enable_generate_theme_website": True,
-            "theme_website_primary_color": "#abc",
-            "theme_website_secondary_color": "#def",
-            "theme_website_extra_1_color": "#159",
-            "theme_website_extra_2_color": "#f15",
-            "theme_website_extra_3_color": "#a5c",
-            "theme_website_body_color": "#1b8",
-            "theme_website_footer_color": "#71f",
-            "theme_website_menu_color": "#091",
-            "theme_website_text_color": "#f41",
-        }]
+        [
+            {
+                "code_generator_id": code_generator_id.id,
+                "enable_generate_all": False,
+                "enable_generate_theme_website": True,
+                "theme_website_primary_color": "#abc",
+                "theme_website_secondary_color": "#def",
+                "theme_website_extra_1_color": "#159",
+                "theme_website_extra_2_color": "#f15",
+                "theme_website_extra_3_color": "#a5c",
+                "theme_website_body_color": "#1b8",
+                "theme_website_footer_color": "#71f",
+                "theme_website_menu_color": "#091",
+                "theme_website_text_color": "#f41",
+            }
+        ]
     )
 
     wizard_view.button_generate_views()

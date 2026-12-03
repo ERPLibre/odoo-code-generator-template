@@ -58,12 +58,14 @@ def post_init_hook(env):
 
     # Generate view
     wizard_view = env["code.generator.add.model.wizard"].create(
-        [{
-            "code_generator_id": code_generator_id.id,
-            "model_ids": [(6, 0, [models_id.id])],
-            "field_ids": [(6, 0, [a.id for a in lst_field])],
-            "option_blacklist": "blacklist",
-        }]
+        [
+            {
+                "code_generator_id": code_generator_id.id,
+                "model_ids": [(6, 0, [models_id.id])],
+                "field_ids": [(6, 0, [a.id for a in lst_field])],
+                "option_blacklist": "blacklist",
+            }
+        ]
     )
 
     wizard_view.button_generate_add_model()

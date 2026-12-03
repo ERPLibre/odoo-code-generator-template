@@ -28,9 +28,7 @@ class OrganizationMembre(models.Model):
 
     annee_naissance = fields.Integer(string="Année de naissance")
 
-    arrondissement = fields.Many2one(
-        comodel_name="organization.arrondissement"
-    )
+    arrondissement = fields.Many2one(comodel_name="organization.arrondissement")
 
     bottin_courriel = fields.Boolean(string="Bottin courriel")
 

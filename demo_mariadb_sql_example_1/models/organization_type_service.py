@@ -51,8 +51,7 @@ class OrganizationTypeService(models.Model):
         super(OrganizationTypeService, self)._compute_access_url()
         for organization_type_service in self:
             organization_type_service.access_url = (
-                "/my/organization_type_service/%s"
-                % organization_type_service.id
+                "/my/organization_type_service/%s" % organization_type_service.id
             )
 
     @api.depends("sous_categorie_id", "sous_categorie_id.categorie", "numero")

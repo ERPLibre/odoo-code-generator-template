@@ -48,9 +48,7 @@ class OrganizationOrganization(models.Model):
 
     grp_achat_administrateur = fields.Boolean(
         string="Groupe d'achats des administrateurs",
-        help=(
-            "Permet de rendre accessible les achats pour les administrateurs."
-        ),
+        help=("Permet de rendre accessible les achats pour les administrateurs."),
     )
 
     grp_achat_membre = fields.Boolean(
@@ -111,6 +109,5 @@ class OrganizationOrganization(models.Model):
         super(OrganizationOrganization, self)._compute_access_url()
         for organization_organization in self:
             organization_organization.access_url = (
-                "/my/organization_organization/%s"
-                % organization_organization.id
+                "/my/organization_organization/%s" % organization_organization.id
             )

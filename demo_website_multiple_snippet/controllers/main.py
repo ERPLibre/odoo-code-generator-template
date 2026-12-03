@@ -1,6 +1,7 @@
 from datetime import datetime
 
 import humanize
+
 from odoo import http
 from odoo.http import request
 
@@ -85,9 +86,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
             .search([], order="create_date desc", limit=3)
             .ids
         )
-        portal_times = demo_model_portal_cls.sudo().browse(
-            demo_model_portal_ids
-        )
+        portal_times = demo_model_portal_cls.sudo().browse(demo_model_portal_ids)
 
         lst_time_diff = []
         timedate_now = datetime.now()
@@ -119,9 +118,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
 
         demo_model_portal_cls = env["demo.model.portal"]
         if portal:
-            demo_model_portal_id = (
-                demo_model_portal_cls.sudo().browse(portal).exists()
-            )
+            demo_model_portal_id = demo_model_portal_cls.sudo().browse(portal).exists()
         else:
             demo_model_portal_id = None
         dct_value = {"demo_model_portal_id": demo_model_portal_id}
@@ -158,9 +155,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
         )
 
     @http.route(
-        [
-            "/demo_website_multiple_snippet/demo_model_portal/<int:demo_model_portal>"
-        ],
+        ["/demo_website_multiple_snippet/demo_model_portal/<int:demo_model_portal>"],
         type="http",
         auth="public",
         website=True,
@@ -198,9 +193,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
             .search([], order="create_date desc", limit=3)
             .ids
         )
-        demo_model_portal_s = demo_model_portal_cls.sudo().browse(
-            demo_model_portal_ids
-        )
+        demo_model_portal_s = demo_model_portal_cls.sudo().browse(demo_model_portal_ids)
 
         lst_time_diff = []
         timedate_now = datetime.now()
@@ -306,9 +299,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
             )
         else:
             demo_model_3_portal_diagram_id = None
-        dct_value = {
-            "demo_model_3_portal_diagram_id": demo_model_3_portal_diagram_id
-        }
+        dct_value = {"demo_model_3_portal_diagram_id": demo_model_3_portal_diagram_id}
 
         # Render page
         return request.render(
@@ -331,8 +322,8 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
             .search([], order="create_date desc", limit=3)
             .ids
         )
-        double_portal_demo_model_portal_s = (
-            demo_model_portal_cls.sudo().browse(demo_model_portal_ids)
+        double_portal_demo_model_portal_s = demo_model_portal_cls.sudo().browse(
+            demo_model_portal_ids
         )
 
         demo_model_2_portal_cls = env["demo.model_2.portal"]
@@ -341,8 +332,8 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
             .search([], order="create_date desc", limit=3)
             .ids
         )
-        double_portal_demo_model_2_portal_s = (
-            demo_model_2_portal_cls.sudo().browse(demo_model_2_portal_ids)
+        double_portal_demo_model_2_portal_s = demo_model_2_portal_cls.sudo().browse(
+            demo_model_2_portal_ids
         )
 
         demo_model_3_portal_diagram_cls = env["demo.model_3.portal.diagram"]
@@ -375,9 +366,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
         for (
             demo_model_3_portal_diagram_id
         ) in double_portal_demo_model_3_portal_diagram_s:
-            diff_time = (
-                timedate_now - demo_model_3_portal_diagram_id.create_date
-            )
+            diff_time = timedate_now - demo_model_3_portal_diagram_id.create_date
             str_diff_time = humanize.naturaltime(diff_time).capitalize() + "."
             lst_time_diff_demo_model_3_portal_diagram.append(str_diff_time)
         humanize.i18n.deactivate()
@@ -408,9 +397,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
 
         demo_model_portal_cls = env["demo.model.portal"]
         if dp_dmp:
-            demo_model_portal_id = (
-                demo_model_portal_cls.sudo().browse(dp_dmp).exists()
-            )
+            demo_model_portal_id = demo_model_portal_cls.sudo().browse(dp_dmp).exists()
         else:
             demo_model_portal_id = None
         dct_value = {"demo_model_portal_id": demo_model_portal_id}
@@ -446,9 +433,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
         )
 
     @http.route(
-        [
-            "/demo_website_multiple_snippet/demo_model_3_portal_diagram/<int:dp_dm3pd>"
-        ],
+        ["/demo_website_multiple_snippet/demo_model_3_portal_diagram/<int:dp_dm3pd>"],
         type="http",
         auth="public",
         website=True,
@@ -459,15 +444,11 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
         demo_model_3_portal_diagram_cls = env["demo.model_3.portal.diagram"]
         if dp_dm3pd:
             demo_model_3_portal_diagram_id = (
-                demo_model_3_portal_diagram_cls.sudo()
-                .browse(dp_dm3pd)
-                .exists()
+                demo_model_3_portal_diagram_cls.sudo().browse(dp_dm3pd).exists()
             )
         else:
             demo_model_3_portal_diagram_id = None
-        dct_value = {
-            "demo_model_3_portal_diagram_id": demo_model_3_portal_diagram_id
-        }
+        dct_value = {"demo_model_3_portal_diagram_id": demo_model_3_portal_diagram_id}
 
         # Render page
         return request.render(
@@ -502,9 +483,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
             .search([], order="create_date desc", limit=3)
             .ids
         )
-        dp_dm2ps = demo_model_2_portal_cls.sudo().browse(
-            demo_model_2_portal_ids
-        )
+        dp_dm2ps = demo_model_2_portal_cls.sudo().browse(demo_model_2_portal_ids)
 
         demo_model_3_portal_diagram_cls = env["demo.model_3.portal.diagram"]
         demo_model_3_portal_diagram_ids = (
@@ -532,9 +511,7 @@ class DemoWebsiteMultipleSnippetController(http.Controller):
             str_diff_time = humanize.naturaltime(diff_time).capitalize() + "."
             lst_time_diff_dp_dm2p.append(str_diff_time)
         for demo_model_3_portal_diagram_id in dp_dm3pds:
-            diff_time = (
-                timedate_now - demo_model_3_portal_diagram_id.create_date
-            )
+            diff_time = timedate_now - demo_model_3_portal_diagram_id.create_date
             str_diff_time = humanize.naturaltime(diff_time).capitalize() + "."
             lst_time_diff_dp_dm3pd.append(str_diff_time)
         humanize.i18n.deactivate()

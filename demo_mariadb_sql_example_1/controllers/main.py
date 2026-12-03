@@ -2,6 +2,7 @@ import base64
 import logging
 
 import werkzeug
+
 from odoo import http
 from odoo.http import request
 
@@ -60,9 +61,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             f"/my/organization_arrondissement/{new_organization_arrondissement.id}"
         )
 
-    @http.route(
-        "/new/organization_commentaire", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_commentaire", type="http", auth="user", website=True)
     def create_new_organization_commentaire(self, **kw):
         default_autre_commentaire = (
             http.request.env["organization.commentaire"]
@@ -119,9 +118,9 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["degre_satisfaction"])
             .get("degre_satisfaction")
         )
-        demande_service_id = http.request.env[
-            "organization.demande.service"
-        ].search([("active", "=", True)])
+        demande_service_id = http.request.env["organization.demande.service"].search(
+            [("active", "=", True)]
+        )
         default_demande_service_id = (
             http.request.env["organization.commentaire"]
             .default_get(["demande_service_id"])
@@ -168,17 +167,15 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["number"])
             .get("number")
         )
-        offre_service_id = http.request.env[
-            "organization.offre.service"
-        ].search([("active", "=", True)])
+        offre_service_id = http.request.env["organization.offre.service"].search(
+            [("active", "=", True)]
+        )
         default_offre_service_id = (
             http.request.env["organization.commentaire"]
             .default_get(["offre_service_id"])
             .get("offre_service_id")
         )
-        point_service = http.request.env["organization.point.service"].search(
-            []
-        )
+        point_service = http.request.env["organization.point.service"].search([])
         default_point_service = (
             http.request.env["organization.commentaire"]
             .default_get(["point_service"])
@@ -205,9 +202,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("solution_pour_regler")
         )
         type_offre = (
-            http.request.env["organization.commentaire"]
-            ._fields["type_offre"]
-            .selection
+            http.request.env["organization.commentaire"]._fields["type_offre"].selection
         )
         default_type_offre = (
             http.request.env["organization.commentaire"]
@@ -278,9 +273,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("consulter_organization")
         )
         if kw.get("consulter_organization"):
-            vals["consulter_organization"] = (
-                kw.get("consulter_organization") == "True"
-            )
+            vals["consulter_organization"] = kw.get("consulter_organization") == "True"
         elif default_consulter_organization:
             vals["consulter_organization"] = False
 
@@ -306,10 +299,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
         if kw.get("degre_satisfaction"):
             vals["degre_satisfaction"] = kw.get("degre_satisfaction")
 
-        if (
-            kw.get("demande_service_id")
-            and kw.get("demande_service_id").isdigit()
-        ):
+        if kw.get("demande_service_id") and kw.get("demande_service_id").isdigit():
             vals["demande_service_id"] = int(kw.get("demande_service_id"))
 
         if kw.get("demarche"):
@@ -547,9 +537,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["description"])
             .get("description")
         )
-        membre = http.request.env["organization.membre"].search(
-            [("active", "=", True)]
-        )
+        membre = http.request.env["organization.membre"].search([("active", "=", True)])
         default_membre = (
             http.request.env["organization.demande.service"]
             .default_get(["membre"])
@@ -692,9 +680,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["groupe_achat"])
             .get("groupe_achat")
         )
-        membre = http.request.env["organization.membre"].search(
-            [("active", "=", True)]
-        )
+        membre = http.request.env["organization.membre"].search([("active", "=", True)])
         default_membre = (
             http.request.env["organization.droits.admin"]
             .default_get(["membre"])
@@ -752,9 +738,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("consulter_etat_compte")
         )
         if kw.get("consulter_etat_compte"):
-            vals["consulter_etat_compte"] = (
-                kw.get("consulter_etat_compte") == "True"
-            )
+            vals["consulter_etat_compte"] = kw.get("consulter_etat_compte") == "True"
         elif default_consulter_etat_compte:
             vals["consulter_etat_compte"] = False
 
@@ -804,9 +788,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("gestion_offre_service")
         )
         if kw.get("gestion_offre_service"):
-            vals["gestion_offre_service"] = (
-                kw.get("gestion_offre_service") == "True"
-            )
+            vals["gestion_offre_service"] = kw.get("gestion_offre_service") == "True"
         elif default_gestion_offre_service:
             vals["gestion_offre_service"] = False
 
@@ -826,9 +808,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("gestion_type_service")
         )
         if kw.get("gestion_type_service"):
-            vals["gestion_type_service"] = (
-                kw.get("gestion_type_service") == "True"
-            )
+            vals["gestion_type_service"] = kw.get("gestion_type_service") == "True"
         elif default_gestion_type_service:
             vals["gestion_type_service"] = False
 
@@ -892,9 +872,9 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["date_echange"])
             .get("date_echange")
         )
-        demande_service = http.request.env[
-            "organization.demande.service"
-        ].search([("active", "=", True)])
+        demande_service = http.request.env["organization.demande.service"].search(
+            [("active", "=", True)]
+        )
         default_demande_service = (
             http.request.env["organization.echange.service"]
             .default_get(["demande_service"])
@@ -934,9 +914,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["offre_service"])
             .get("offre_service")
         )
-        point_service = http.request.env["organization.point.service"].search(
-            []
-        )
+        point_service = http.request.env["organization.point.service"].search([])
         default_point_service = (
             http.request.env["organization.echange.service"]
             .default_get(["point_service"])
@@ -1013,13 +991,9 @@ class DemoMariadbSqlExample1Controller(http.Controller):
                 if tpl_time_nb_heure[0].isdigit():
                     vals["nb_heure"] = int(tpl_time_nb_heure[0])
             elif len(tpl_time_nb_heure) == 2:
-                if (
-                    tpl_time_nb_heure[0].isdigit()
-                    and tpl_time_nb_heure[1].isdigit()
-                ):
+                if tpl_time_nb_heure[0].isdigit() and tpl_time_nb_heure[1].isdigit():
                     vals["nb_heure"] = (
-                        int(tpl_time_nb_heure[0])
-                        + int(tpl_time_nb_heure[1]) / 60.0
+                        int(tpl_time_nb_heure[0]) + int(tpl_time_nb_heure[1]) / 60.0
                     )
 
         if kw.get("nom_complet"):
@@ -1044,9 +1018,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             f"/my/organization_echange_service/{new_organization_echange_service.id}"
         )
 
-    @http.route(
-        "/new/organization_fichier", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_fichier", type="http", auth="user", website=True)
     def create_new_organization_fichier(self, **kw):
         default_date_mise_a_jour = (
             http.request.env["organization.fichier"]
@@ -1054,9 +1026,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("date_mise_a_jour")
         )
         default_nom = (
-            http.request.env["organization.fichier"]
-            .default_get(["nom"])
-            .get("nom")
+            http.request.env["organization.fichier"].default_get(["nom"]).get("nom")
         )
         organization = http.request.env["organization.organization"].search(
             [("active", "=", True)]
@@ -1169,9 +1139,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             f"/my/organization_fichier/{new_organization_fichier.id}"
         )
 
-    @http.route(
-        "/new/organization_membre", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_membre", type="http", auth="user", website=True)
     def create_new_organization_membre(self, **kw):
         default_achat_regrouper = (
             http.request.env["organization.membre"]
@@ -1193,9 +1161,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["annee_naissance"])
             .get("annee_naissance")
         )
-        arrondissement = http.request.env[
-            "organization.arrondissement"
-        ].search([])
+        arrondissement = http.request.env["organization.arrondissement"].search([])
         default_arrondissement = (
             http.request.env["organization.membre"]
             .default_get(["arrondissement"])
@@ -1262,14 +1228,10 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("membre_principal")
         )
         default_memo = (
-            http.request.env["organization.membre"]
-            .default_get(["memo"])
-            .get("memo")
+            http.request.env["organization.membre"].default_get(["memo"]).get("memo")
         )
         default_nom = (
-            http.request.env["organization.membre"]
-            .default_get(["nom"])
-            .get("nom")
+            http.request.env["organization.membre"].default_get(["nom"]).get("nom")
         )
         default_nom_complet = (
             http.request.env["organization.membre"]
@@ -1311,9 +1273,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["pas_communication"])
             .get("pas_communication")
         )
-        point_service = http.request.env["organization.point.service"].search(
-            []
-        )
+        point_service = http.request.env["organization.point.service"].search([])
         default_point_service = (
             http.request.env["organization.membre"]
             .default_get(["point_service"])
@@ -1357,25 +1317,17 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["region"])
             .get("region")
         )
-        revenu_familial = http.request.env[
-            "organization.revenu.familial"
-        ].search([])
+        revenu_familial = http.request.env["organization.revenu.familial"].search([])
         default_revenu_familial = (
             http.request.env["organization.membre"]
             .default_get(["revenu_familial"])
             .get("revenu_familial")
         )
-        sexe = (
-            http.request.env["organization.membre"]._fields["sexe"].selection
-        )
+        sexe = http.request.env["organization.membre"]._fields["sexe"].selection
         default_sexe = (
-            http.request.env["organization.membre"]
-            .default_get(["sexe"])
-            .get("sexe")
+            http.request.env["organization.membre"].default_get(["sexe"]).get("sexe")
         )
-        situation_maison = http.request.env[
-            "organization.situation.maison"
-        ].search([])
+        situation_maison = http.request.env["organization.situation.maison"].search([])
         default_situation_maison = (
             http.request.env["organization.membre"]
             .default_get(["situation_maison"])
@@ -1411,41 +1363,35 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["telephone_poste_3"])
             .get("telephone_poste_3")
         )
-        telephone_type_1 = http.request.env[
-            "organization.type.telephone"
-        ].search([])
+        telephone_type_1 = http.request.env["organization.type.telephone"].search([])
         default_telephone_type_1 = (
             http.request.env["organization.membre"]
             .default_get(["telephone_type_1"])
             .get("telephone_type_1")
         )
-        telephone_type_2 = http.request.env[
-            "organization.type.telephone"
-        ].search([])
+        telephone_type_2 = http.request.env["organization.type.telephone"].search([])
         default_telephone_type_2 = (
             http.request.env["organization.membre"]
             .default_get(["telephone_type_2"])
             .get("telephone_type_2")
         )
-        telephone_type_3 = http.request.env[
-            "organization.type.telephone"
-        ].search([])
+        telephone_type_3 = http.request.env["organization.type.telephone"].search([])
         default_telephone_type_3 = (
             http.request.env["organization.membre"]
             .default_get(["telephone_type_3"])
             .get("telephone_type_3")
         )
-        transfert_organization = http.request.env[
-            "organization.organization"
-        ].search([("active", "=", True)])
+        transfert_organization = http.request.env["organization.organization"].search(
+            [("active", "=", True)]
+        )
         default_transfert_organization = (
             http.request.env["organization.membre"]
             .default_get(["transfert_organization"])
             .get("transfert_organization")
         )
-        type_communication = http.request.env[
-            "organization.type.communication"
-        ].search([])
+        type_communication = http.request.env["organization.type.communication"].search(
+            []
+        )
         default_type_communication = (
             http.request.env["organization.membre"]
             .default_get(["type_communication"])
@@ -1453,9 +1399,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
         )
         ville = http.request.env["organization.ville"].search([])
         default_ville = (
-            http.request.env["organization.membre"]
-            .default_get(["ville"])
-            .get("ville")
+            http.request.env["organization.membre"].default_get(["ville"]).get("ville")
         )
         return http.request.render(
             "demo_mariadb_sql_example_1.portal_create_organization_membre",
@@ -1619,9 +1563,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("est_un_point_service")
         )
         if kw.get("est_un_point_service"):
-            vals["est_un_point_service"] = (
-                kw.get("est_un_point_service") == "True"
-            )
+            vals["est_un_point_service"] = kw.get("est_un_point_service") == "True"
         elif default_est_un_point_service:
             vals["est_un_point_service"] = False
 
@@ -1788,34 +1730,23 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             kw.get("transfert_organization")
             and kw.get("transfert_organization").isdigit()
         ):
-            vals["transfert_organization"] = int(
-                kw.get("transfert_organization")
-            )
+            vals["transfert_organization"] = int(kw.get("transfert_organization"))
 
-        if (
-            kw.get("type_communication")
-            and kw.get("type_communication").isdigit()
-        ):
+        if kw.get("type_communication") and kw.get("type_communication").isdigit():
             vals["type_communication"] = int(kw.get("type_communication"))
 
         if kw.get("ville") and kw.get("ville").isdigit():
             vals["ville"] = int(kw.get("ville"))
 
-        new_organization_membre = (
-            request.env["organization.membre"].sudo().create(vals)
-        )
+        new_organization_membre = request.env["organization.membre"].sudo().create(vals)
         return werkzeug.utils.redirect(
             f"/my/organization_membre/{new_organization_membre.id}"
         )
 
-    @http.route(
-        "/new/organization_occupation", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_occupation", type="http", auth="user", website=True)
     def create_new_organization_occupation(self, **kw):
         default_nom = (
-            http.request.env["organization.occupation"]
-            .default_get(["nom"])
-            .get("nom")
+            http.request.env["organization.occupation"].default_get(["nom"]).get("nom")
         )
         return http.request.render(
             "demo_mariadb_sql_example_1.portal_create_organization_occupation",
@@ -1907,9 +1838,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["disponibilite"])
             .get("disponibilite")
         )
-        membre = http.request.env["organization.membre"].search(
-            [("active", "=", True)]
-        )
+        membre = http.request.env["organization.membre"].search([("active", "=", True)])
         default_membre = (
             http.request.env["organization.offre.service"]
             .default_get(["membre"])
@@ -2097,9 +2026,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["adresse"])
             .get("adresse")
         )
-        arrondissement = http.request.env[
-            "organization.arrondissement"
-        ].search([])
+        arrondissement = http.request.env["organization.arrondissement"].search([])
         default_arrondissement = (
             http.request.env["organization.organization"]
             .default_get(["arrondissement"])
@@ -2300,14 +2227,10 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             f"/my/organization_organization/{new_organization_organization.id}"
         )
 
-    @http.route(
-        "/new/organization_origine", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_origine", type="http", auth="user", website=True)
     def create_new_organization_origine(self, **kw):
         default_nom = (
-            http.request.env["organization.origine"]
-            .default_get(["nom"])
-            .get("nom")
+            http.request.env["organization.origine"].default_get(["nom"]).get("nom")
         )
         return http.request.render(
             "demo_mariadb_sql_example_1.portal_create_organization_origine",
@@ -2410,14 +2333,10 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             f"/my/organization_point_service/{new_organization_point_service.id}"
         )
 
-    @http.route(
-        "/new/organization_provenance", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_provenance", type="http", auth="user", website=True)
     def create_new_organization_provenance(self, **kw):
         default_nom = (
-            http.request.env["organization.provenance"]
-            .default_get(["nom"])
-            .get("nom")
+            http.request.env["organization.provenance"].default_get(["nom"]).get("nom")
         )
         return http.request.render(
             "demo_mariadb_sql_example_1.portal_create_organization_provenance",
@@ -2447,22 +2366,16 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             f"/my/organization_provenance/{new_organization_provenance.id}"
         )
 
-    @http.route(
-        "/new/organization_quartier", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_quartier", type="http", auth="user", website=True)
     def create_new_organization_quartier(self, **kw):
-        arrondissement = http.request.env[
-            "organization.arrondissement"
-        ].search([])
+        arrondissement = http.request.env["organization.arrondissement"].search([])
         default_arrondissement = (
             http.request.env["organization.quartier"]
             .default_get(["arrondissement"])
             .get("arrondissement")
         )
         default_nom = (
-            http.request.env["organization.quartier"]
-            .default_get(["nom"])
-            .get("nom")
+            http.request.env["organization.quartier"].default_get(["nom"]).get("nom")
         )
         return http.request.render(
             "demo_mariadb_sql_example_1.portal_create_organization_quartier",
@@ -2497,19 +2410,13 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             f"/my/organization_quartier/{new_organization_quartier.id}"
         )
 
-    @http.route(
-        "/new/organization_region", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_region", type="http", auth="user", website=True)
     def create_new_organization_region(self, **kw):
         default_code = (
-            http.request.env["organization.region"]
-            .default_get(["code"])
-            .get("code")
+            http.request.env["organization.region"].default_get(["code"]).get("code")
         )
         default_nom = (
-            http.request.env["organization.region"]
-            .default_get(["nom"])
-            .get("nom")
+            http.request.env["organization.region"].default_get(["nom"]).get("nom")
         )
         return http.request.render(
             "demo_mariadb_sql_example_1.portal_create_organization_region",
@@ -2538,9 +2445,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
         if kw.get("nom"):
             vals["nom"] = kw.get("nom")
 
-        new_organization_region = (
-            request.env["organization.region"].sudo().create(vals)
-        )
+        new_organization_region = request.env["organization.region"].sudo().create(vals)
         return werkzeug.utils.redirect(
             f"/my/organization_region/{new_organization_region.id}"
         )
@@ -2665,9 +2570,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             f"/my/organization_type_communication/{new_organization_type_communication.id}"
         )
 
-    @http.route(
-        "/new/organization_type_compte", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_type_compte", type="http", auth="user", website=True)
     def create_new_organization_type_compte(self, **kw):
         default_admin = (
             http.request.env["organization.type.compte"]
@@ -2689,9 +2592,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["admin_point_service"])
             .get("admin_point_service")
         )
-        membre = http.request.env["organization.membre"].search(
-            [("active", "=", True)]
-        )
+        membre = http.request.env["organization.membre"].search([("active", "=", True)])
         default_membre = (
             http.request.env["organization.type.compte"]
             .default_get(["membre"])
@@ -2782,9 +2683,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("admin_point_service")
         )
         if kw.get("admin_point_service"):
-            vals["admin_point_service"] = (
-                kw.get("admin_point_service") == "True"
-            )
+            vals["admin_point_service"] = kw.get("admin_point_service") == "True"
         elif default_admin_point_service:
             vals["admin_point_service"] = False
 
@@ -2800,9 +2699,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .get("organizateur_simple")
         )
         if kw.get("organizateur_simple"):
-            vals["organizateur_simple"] = (
-                kw.get("organizateur_simple") == "True"
-            )
+            vals["organizateur_simple"] = kw.get("organizateur_simple") == "True"
         elif default_organizateur_simple:
             vals["organizateur_simple"] = False
 
@@ -2995,10 +2892,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             if numero_value.isdigit():
                 vals["numero"] = int(numero_value)
 
-        if (
-            kw.get("sous_categorie_id")
-            and kw.get("sous_categorie_id").isdigit()
-        ):
+        if kw.get("sous_categorie_id") and kw.get("sous_categorie_id").isdigit():
             vals["sous_categorie_id"] = int(kw.get("sous_categorie_id"))
 
         new_organization_type_service = (
@@ -3085,9 +2979,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             vals["nom"] = kw.get("nom")
 
         new_organization_type_service_categorie = (
-            request.env["organization.type.service.categorie"]
-            .sudo()
-            .create(vals)
+            request.env["organization.type.service.categorie"].sudo().create(vals)
         )
         return werkzeug.utils.redirect(
             f"/my/organization_type_service_categorie/{new_organization_type_service_categorie.id}"
@@ -3110,9 +3002,9 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             .default_get(["approuver"])
             .get("approuver")
         )
-        categorie = http.request.env[
-            "organization.type.service.categorie"
-        ].search([("active", "=", True)])
+        categorie = http.request.env["organization.type.service.categorie"].search(
+            [("active", "=", True)]
+        )
         default_categorie = (
             http.request.env["organization.type.service.sous.categorie"]
             .default_get(["categorie"])
@@ -3181,9 +3073,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             vals["sous_categorie_service"] = kw.get("sous_categorie_service")
 
         new_organization_type_service_sous_categorie = (
-            request.env["organization.type.service.sous.categorie"]
-            .sudo()
-            .create(vals)
+            request.env["organization.type.service.sous.categorie"].sudo().create(vals)
         )
         return werkzeug.utils.redirect(
             f"/my/organization_type_service_sous_categorie/{new_organization_type_service_sous_categorie.id}"
@@ -3229,25 +3119,17 @@ class DemoMariadbSqlExample1Controller(http.Controller):
             f"/my/organization_type_telephone/{new_organization_type_telephone.id}"
         )
 
-    @http.route(
-        "/new/organization_ville", type="http", auth="user", website=True
-    )
+    @http.route("/new/organization_ville", type="http", auth="user", website=True)
     def create_new_organization_ville(self, **kw):
         default_code = (
-            http.request.env["organization.ville"]
-            .default_get(["code"])
-            .get("code")
+            http.request.env["organization.ville"].default_get(["code"]).get("code")
         )
         default_nom = (
-            http.request.env["organization.ville"]
-            .default_get(["nom"])
-            .get("nom")
+            http.request.env["organization.ville"].default_get(["nom"]).get("nom")
         )
         region = http.request.env["organization.region"].search([])
         default_region = (
-            http.request.env["organization.ville"]
-            .default_get(["region"])
-            .get("region")
+            http.request.env["organization.ville"].default_get(["region"]).get("region")
         )
         return http.request.render(
             "demo_mariadb_sql_example_1.portal_create_organization_ville",
@@ -3281,9 +3163,7 @@ class DemoMariadbSqlExample1Controller(http.Controller):
         if kw.get("region") and kw.get("region").isdigit():
             vals["region"] = int(kw.get("region"))
 
-        new_organization_ville = (
-            request.env["organization.ville"].sudo().create(vals)
-        )
+        new_organization_ville = request.env["organization.ville"].sudo().create(vals)
         return werkzeug.utils.redirect(
             f"/my/organization_ville/{new_organization_ville.id}"
         )

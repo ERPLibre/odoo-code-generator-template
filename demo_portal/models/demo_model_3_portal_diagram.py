@@ -25,6 +25,5 @@ class DemoModel3PortalDiagram(models.Model):
         super(DemoModel3PortalDiagram, self)._compute_access_url()
         for demo_model_3_portal_diagram in self:
             demo_model_3_portal_diagram.access_url = (
-                "/my/demo_model_3_portal_diagram/%s"
-                % demo_model_3_portal_diagram.id
+                "/my/demo_model_3_portal_diagram/%s" % demo_model_3_portal_diagram.id
             )

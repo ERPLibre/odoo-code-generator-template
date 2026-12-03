@@ -17,9 +17,7 @@ def post_init_hook(env):
     short_name = MODULE_NAME.replace("_", " ").title()
 
     # Add code generator
-    categ_id = env["ir.module.category"].search(
-        [("name", "=", "Tools")], limit=1
-    )
+    categ_id = env["ir.module.category"].search([("name", "=", "Tools")], limit=1)
     value = {
         "shortdesc": "Database Auto-Backup",
         "name": MODULE_NAME,
@@ -122,9 +120,7 @@ def post_init_hook(env):
             "default": "local",
             "field_description": "Method",
             "help": "Choose the storage method for this backup.",
-            "selection": (
-                "[('local', 'Local disk'), ('sftp', 'Remote SFTP server')]"
-            ),
+            "selection": ("[('local', 'Local disk'), ('sftp', 'Remote SFTP server')]"),
             "ttype": "selection",
         },
         "name": {
@@ -163,9 +159,7 @@ def post_init_hook(env):
             "code_generator_sequence": 11,
             "default": 22,
             "field_description": "SFTP Port",
-            "help": (
-                "The port on the FTP server that accepts SSH/SFTP calls."
-            ),
+            "help": ("The port on the FTP server that accepts SSH/SFTP calls."),
             "ttype": "integer",
         },
         "sftp_private_key": {
@@ -219,8 +213,7 @@ def post_init_hook(env):
             (
                 "nextcall_template",
                 "=",
-                "(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d"
-                " 03:00:00')",
+                "(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d" " 03:00:00')",
             ),
             ("model_id", "=", model_db_backup.id),
             ("state", "=", "code"),
@@ -235,8 +228,7 @@ def post_init_hook(env):
             "interval_number": 1,
             "interval_type": "days",
             "nextcall_template": (
-                "(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d"
-                " 03:00:00')"
+                "(datetime.now() + timedelta(days=1)).strftime('%Y-%m-%d" " 03:00:00')"
             ),
             "model_id": model_db_backup.id,
             "state": "code",
@@ -638,8 +630,7 @@ return pysftp.Connection(**params, cnopts=cnopts)''',
                 "name": "db_backup_days_to_keep_positive",
                 "definition": "CHECK(days_to_keep >= 0)",
                 "message": (
-                    "I cannot remove backups from the future. Ask Doc for"
-                    " that."
+                    "I cannot remove backups from the future. Ask Doc for" " that."
                 ),
                 "type": "u",
                 "code_generator_id": code_generator_id.id,

@@ -7,8 +7,9 @@ import requests
 import tree_sitter_javascript
 import wget
 from bs4 import BeautifulSoup
-from odoo import SUPERUSER_ID, _, api, fields, models
 from tree_sitter import Language, Parser
+
+from odoo import SUPERUSER_ID, _, api, fields, models
 
 MODULE_NAME = "demo_business_plan"
 
@@ -130,12 +131,9 @@ def js_literal_to_python(node):
                 key_value = str(js_literal_to_python(key))
             else:
                 raise ValueError(
-                    f"Unsupported object key {key.type}: "
-                    f"{key.text.decode()[:80]}"
+                    f"Unsupported object key {key.type}: " f"{key.text.decode()[:80]}"
                 )
-            result[key_value] = js_literal_to_python(
-                child.child_by_field_name("value")
-            )
+            result[key_value] = js_literal_to_python(child.child_by_field_name("value"))
         return result
     if node_type == "unary_expression":
         operator = node.child_by_field_name("operator").type
@@ -236,7 +234,6 @@ def amend_sentence(string):
 
     # Traverse the string
     for i in range(len(string)):
-
         # Convert to lowercase if its
         # an uppercase character
         if string[i] >= "A" and string[i] <= "Z":
@@ -348,14 +345,10 @@ def generate_model_from_js():
             raise ValueError(f"Do not support {KEY_DISABLED_CHILD}.")
         new_fr_url = os.path.join(URL_HTML, "fr", info.Url[1:])
         data["url_fr"] = new_fr_url
-        data["data_fr"] = download_url_and_get_content(
-            new_fr_url, temp_dir_path
-        )
+        data["data_fr"] = download_url_and_get_content(new_fr_url, temp_dir_path)
         new_en_url = os.path.join(URL_HTML, "en", info.Url[1:])
         data["url_en"] = new_en_url
-        data["data_en"] = download_url_and_get_content(
-            new_en_url, temp_dir_path
-        )
+        data["data_en"] = download_url_and_get_content(new_en_url, temp_dir_path)
         data["title_fr"] = convert_html_to_text(info.FrTitle)
         data["title_en"] = info.EnTitle
         lst_translation.append((data["title_en"], data["title_fr"]))
@@ -379,15 +372,9 @@ def generate_model_from_js():
                 )
                 dct_child["title_fr"] = convert_html_to_text(sub_link.FrTitle)
                 dct_child["title_en"] = sub_link.EnTitle
-                lst_translation.append(
-                    (dct_child["title_en"], dct_child["title_fr"])
-                )
-                dct_child["fields"] = extract_field_from_html(
-                    dct_child["data_en"]
-                )
-                dct_child["fields_fr"] = extract_field_from_html(
-                    dct_child["data_fr"]
-                )
+                lst_translation.append((dct_child["title_en"], dct_child["title_fr"]))
+                dct_child["fields"] = extract_field_from_html(dct_child["data_en"])
+                dct_child["fields_fr"] = extract_field_from_html(dct_child["data_fr"])
                 sub_child_info = dct_sub_link.get(KEY_CHILD)
                 if sub_child_info:
                     print(sub_child_info)
@@ -518,9 +505,7 @@ def post_init_hook(env):
 
                 try:
                     field_fr = child.fields_fr[i]
-                    lst_translation.append(
-                        (field.description, field_fr.description)
-                    )
+                    lst_translation.append((field.description, field_fr.description))
                     lst_translation.append((field.help, field_fr.help))
                 except Exception as e:
                     print(e)

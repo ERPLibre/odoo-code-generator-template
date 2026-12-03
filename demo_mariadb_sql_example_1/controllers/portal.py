@@ -2,12 +2,13 @@ from collections import OrderedDict
 from operator import itemgetter
 
 from odoo import _, http
-from odoo.addons.portal.controllers.portal import CustomerPortal
-from odoo.addons.portal.controllers.portal import pager as portal_pager
 from odoo.exceptions import AccessError, MissingError
 from odoo.http import request
 from odoo.osv.expression import OR
 from odoo.tools import groupby as groupbyelem
+
+from odoo.addons.portal.controllers.portal import CustomerPortal
+from odoo.addons.portal.controllers.portal import pager as portal_pager
 
 
 class DemoMariadbSqlExample1Controller(CustomerPortal):
@@ -163,17 +164,15 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.arrondissement", domain
-        )
+        archive_groups = self._get_archive_groups("organization.arrondissement", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_arrondissements count
-        organization_arrondissement_count = (
-            OrganizationArrondissement.search_count(domain)
+        organization_arrondissement_count = OrganizationArrondissement.search_count(
+            domain
         )
         # pager
         pager = portal_pager(
@@ -215,9 +214,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -228,9 +225,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         )
 
     @http.route(
-        [
-            "/my/organization_arrondissement/<int:organization_arrondissement_id>"
-        ],
+        ["/my/organization_arrondissement/<int:organization_arrondissement_id>"],
         type="http",
         auth="public",
         website=True,
@@ -323,18 +318,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.commentaire", domain
-        )
+        archive_groups = self._get_archive_groups("organization.commentaire", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_commentaires count
-        organization_commentaire_count = OrganizationCommentaire.search_count(
-            domain
-        )
+        organization_commentaire_count = OrganizationCommentaire.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_commentaires",
@@ -375,9 +366,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -454,9 +443,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         **kw,
     ):
         values = self._prepare_portal_layout_values()
-        OrganizationDemandeAdhesion = request.env[
-            "organization.demande.adhesion"
-        ]
+        OrganizationDemandeAdhesion = request.env["organization.demande.adhesion"]
         domain = []
 
         searchbar_sortings = {
@@ -492,8 +479,8 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 ("create_date", "<=", date_end),
             ]
         # organization_demande_adhesions count
-        organization_demande_adhesion_count = (
-            OrganizationDemandeAdhesion.search_count(domain)
+        organization_demande_adhesion_count = OrganizationDemandeAdhesion.search_count(
+            domain
         )
         # pager
         pager = portal_pager(
@@ -535,9 +522,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -548,9 +533,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         )
 
     @http.route(
-        [
-            "/my/organization_demande_adhesion/<int:organization_demande_adhesion_id>"
-        ],
+        ["/my/organization_demande_adhesion/<int:organization_demande_adhesion_id>"],
         type="http",
         auth="public",
         website=True,
@@ -616,9 +599,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         **kw,
     ):
         values = self._prepare_portal_layout_values()
-        OrganizationDemandeService = request.env[
-            "organization.demande.service"
-        ]
+        OrganizationDemandeService = request.env["organization.demande.service"]
         domain = []
 
         searchbar_sortings = {
@@ -654,8 +635,8 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 ("create_date", "<=", date_end),
             ]
         # organization_demande_services count
-        organization_demande_service_count = (
-            OrganizationDemandeService.search_count(domain)
+        organization_demande_service_count = OrganizationDemandeService.search_count(
+            domain
         )
         # pager
         pager = portal_pager(
@@ -697,9 +678,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -710,9 +689,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         )
 
     @http.route(
-        [
-            "/my/organization_demande_service/<int:organization_demande_service_id>"
-        ],
+        ["/my/organization_demande_service/<int:organization_demande_service_id>"],
         type="http",
         auth="public",
         website=True,
@@ -805,18 +782,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.droits.admin", domain
-        )
+        archive_groups = self._get_archive_groups("organization.droits.admin", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_droits_admins count
-        organization_droits_admin_count = OrganizationDroitsAdmin.search_count(
-            domain
-        )
+        organization_droits_admin_count = OrganizationDroitsAdmin.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_droits_admins",
@@ -857,9 +830,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -936,9 +907,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         **kw,
     ):
         values = self._prepare_portal_layout_values()
-        OrganizationEchangeService = request.env[
-            "organization.echange.service"
-        ]
+        OrganizationEchangeService = request.env["organization.echange.service"]
         domain = []
 
         searchbar_sortings = {
@@ -974,8 +943,8 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 ("create_date", "<=", date_end),
             ]
         # organization_echange_services count
-        organization_echange_service_count = (
-            OrganizationEchangeService.search_count(domain)
+        organization_echange_service_count = OrganizationEchangeService.search_count(
+            domain
         )
         # pager
         pager = portal_pager(
@@ -1017,9 +986,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -1030,9 +997,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         )
 
     @http.route(
-        [
-            "/my/organization_echange_service/<int:organization_echange_service_id>"
-        ],
+        ["/my/organization_echange_service/<int:organization_echange_service_id>"],
         type="http",
         auth="public",
         website=True,
@@ -1125,9 +1090,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.fichier", domain
-        )
+        archive_groups = self._get_archive_groups("organization.fichier", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
@@ -1158,9 +1121,9 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             limit=self._items_per_page,
             offset=pager["offset"],
         )
-        request.session["my_organization_fichiers_history"] = (
-            organization_fichiers.ids[:100]
-        )
+        request.session["my_organization_fichiers_history"] = organization_fichiers.ids[
+            :100
+        ]
 
         values.update(
             {
@@ -1175,9 +1138,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -1278,9 +1239,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.membre", domain
-        )
+        archive_groups = self._get_archive_groups("organization.membre", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
@@ -1311,9 +1270,9 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             limit=self._items_per_page,
             offset=pager["offset"],
         )
-        request.session["my_organization_membres_history"] = (
-            organization_membres.ids[:100]
-        )
+        request.session["my_organization_membres_history"] = organization_membres.ids[
+            :100
+        ]
 
         values.update(
             {
@@ -1328,9 +1287,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -1430,18 +1387,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.occupation", domain
-        )
+        archive_groups = self._get_archive_groups("organization.occupation", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_occupations count
-        organization_occupation_count = OrganizationOccupation.search_count(
-            domain
-        )
+        organization_occupation_count = OrganizationOccupation.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_occupations",
@@ -1482,9 +1435,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -1588,18 +1539,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.offre.service", domain
-        )
+        archive_groups = self._get_archive_groups("organization.offre.service", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_offre_services count
-        organization_offre_service_count = (
-            OrganizationOffreService.search_count(domain)
-        )
+        organization_offre_service_count = OrganizationOffreService.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_offre_services",
@@ -1640,9 +1587,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -1746,18 +1691,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.organization", domain
-        )
+        archive_groups = self._get_archive_groups("organization.organization", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_organizations count
-        organization_organization_count = (
-            OrganizationOrganization.search_count(domain)
-        )
+        organization_organization_count = OrganizationOrganization.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_organizations",
@@ -1798,9 +1739,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -1904,9 +1843,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.origine", domain
-        )
+        archive_groups = self._get_archive_groups("organization.origine", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
@@ -1937,9 +1874,9 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             limit=self._items_per_page,
             offset=pager["offset"],
         )
-        request.session["my_organization_origines_history"] = (
-            organization_origines.ids[:100]
-        )
+        request.session["my_organization_origines_history"] = organization_origines.ids[
+            :100
+        ]
 
         values.update(
             {
@@ -1954,9 +1891,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -2057,18 +1992,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.point.service", domain
-        )
+        archive_groups = self._get_archive_groups("organization.point.service", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_point_services count
-        organization_point_service_count = (
-            OrganizationPointService.search_count(domain)
-        )
+        organization_point_service_count = OrganizationPointService.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_point_services",
@@ -2109,9 +2040,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -2215,18 +2144,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.provenance", domain
-        )
+        archive_groups = self._get_archive_groups("organization.provenance", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_provenances count
-        organization_provenance_count = OrganizationProvenance.search_count(
-            domain
-        )
+        organization_provenance_count = OrganizationProvenance.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_provenances",
@@ -2267,9 +2192,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -2373,9 +2296,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.quartier", domain
-        )
+        archive_groups = self._get_archive_groups("organization.quartier", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
@@ -2423,9 +2344,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -2527,9 +2446,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.region", domain
-        )
+        archive_groups = self._get_archive_groups("organization.region", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
@@ -2560,9 +2477,9 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             limit=self._items_per_page,
             offset=pager["offset"],
         )
-        request.session["my_organization_regions_history"] = (
-            organization_regions.ids[:100]
-        )
+        request.session["my_organization_regions_history"] = organization_regions.ids[
+            :100
+        ]
 
         values.update(
             {
@@ -2577,9 +2494,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -2652,9 +2567,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         **kw,
     ):
         values = self._prepare_portal_layout_values()
-        OrganizationRevenuFamilial = request.env[
-            "organization.revenu.familial"
-        ]
+        OrganizationRevenuFamilial = request.env["organization.revenu.familial"]
         domain = []
 
         searchbar_sortings = {
@@ -2690,8 +2603,8 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 ("create_date", "<=", date_end),
             ]
         # organization_revenu_familials count
-        organization_revenu_familial_count = (
-            OrganizationRevenuFamilial.search_count(domain)
+        organization_revenu_familial_count = OrganizationRevenuFamilial.search_count(
+            domain
         )
         # pager
         pager = portal_pager(
@@ -2733,9 +2646,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -2746,9 +2657,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         )
 
     @http.route(
-        [
-            "/my/organization_revenu_familial/<int:organization_revenu_familial_id>"
-        ],
+        ["/my/organization_revenu_familial/<int:organization_revenu_familial_id>"],
         type="http",
         auth="public",
         website=True,
@@ -2814,9 +2723,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         **kw,
     ):
         values = self._prepare_portal_layout_values()
-        OrganizationSituationMaison = request.env[
-            "organization.situation.maison"
-        ]
+        OrganizationSituationMaison = request.env["organization.situation.maison"]
         domain = []
 
         searchbar_sortings = {
@@ -2852,8 +2759,8 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 ("create_date", "<=", date_end),
             ]
         # organization_situation_maisons count
-        organization_situation_maison_count = (
-            OrganizationSituationMaison.search_count(domain)
+        organization_situation_maison_count = OrganizationSituationMaison.search_count(
+            domain
         )
         # pager
         pager = portal_pager(
@@ -2895,9 +2802,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -2908,9 +2813,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         )
 
     @http.route(
-        [
-            "/my/organization_situation_maison/<int:organization_situation_maison_id>"
-        ],
+        ["/my/organization_situation_maison/<int:organization_situation_maison_id>"],
         type="http",
         auth="public",
         website=True,
@@ -2976,9 +2879,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         **kw,
     ):
         values = self._prepare_portal_layout_values()
-        OrganizationTypeCommunication = request.env[
-            "organization.type.communication"
-        ]
+        OrganizationTypeCommunication = request.env["organization.type.communication"]
         domain = []
 
         searchbar_sortings = {
@@ -3034,13 +2935,11 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         )
 
         # content according to pager and archive selected
-        organization_type_communications = (
-            OrganizationTypeCommunication.search(
-                domain,
-                order=order,
-                limit=self._items_per_page,
-                offset=pager["offset"],
-            )
+        organization_type_communications = OrganizationTypeCommunication.search(
+            domain,
+            order=order,
+            limit=self._items_per_page,
+            offset=pager["offset"],
         )
         request.session["my_organization_type_communications_history"] = (
             organization_type_communications.ids[:100]
@@ -3059,9 +2958,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -3167,18 +3064,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.type.compte", domain
-        )
+        archive_groups = self._get_archive_groups("organization.type.compte", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_type_comptes count
-        organization_type_compte_count = OrganizationTypeCompte.search_count(
-            domain
-        )
+        organization_type_compte_count = OrganizationTypeCompte.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_type_comptes",
@@ -3219,9 +3112,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -3325,18 +3216,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.type.fichier", domain
-        )
+        archive_groups = self._get_archive_groups("organization.type.fichier", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_type_fichiers count
-        organization_type_fichier_count = OrganizationTypeFichier.search_count(
-            domain
-        )
+        organization_type_fichier_count = OrganizationTypeFichier.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_type_fichiers",
@@ -3377,9 +3264,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -3483,18 +3368,14 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.type.service", domain
-        )
+        archive_groups = self._get_archive_groups("organization.type.service", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_type_services count
-        organization_type_service_count = OrganizationTypeService.search_count(
-            domain
-        )
+        organization_type_service_count = OrganizationTypeService.search_count(domain)
         # pager
         pager = portal_pager(
             url="/my/organization_type_services",
@@ -3535,9 +3416,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -3672,13 +3551,11 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         )
 
         # content according to pager and archive selected
-        organization_type_service_categories = (
-            OrganizationTypeServiceCategorie.search(
-                domain,
-                order=order,
-                limit=self._items_per_page,
-                offset=pager["offset"],
-            )
+        organization_type_service_categories = OrganizationTypeServiceCategorie.search(
+            domain,
+            order=order,
+            limit=self._items_per_page,
+            offset=pager["offset"],
         )
         request.session["my_organization_type_service_categories_history"] = (
             organization_type_service_categories.ids[:100]
@@ -3697,9 +3574,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -3724,20 +3599,16 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         **kw,
     ):
         try:
-            organization_type_service_categorie_sudo = (
-                self._document_check_access(
-                    "organization.type.service.categorie",
-                    organization_type_service_categorie_id,
-                    access_token,
-                )
+            organization_type_service_categorie_sudo = self._document_check_access(
+                "organization.type.service.categorie",
+                organization_type_service_categorie_id,
+                access_token,
             )
         except (AccessError, MissingError):
             return request.redirect("/my")
 
-        values = (
-            self._organization_type_service_categorie_get_page_view_values(
-                organization_type_service_categorie_sudo, access_token, **kw
-            )
+        values = self._organization_type_service_categorie_get_page_view_values(
+            organization_type_service_categorie_sudo, access_token, **kw
         )
         return request.render(
             "demo_mariadb_sql_example_1.portal_my_organization_type_service_categorie",
@@ -3851,9 +3722,9 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 offset=pager["offset"],
             )
         )
-        request.session[
-            "my_organization_type_service_sous_categories_history"
-        ] = organization_type_service_sous_categories.ids[:100]
+        request.session["my_organization_type_service_sous_categories_history"] = (
+            organization_type_service_sous_categories.ids[:100]
+        )
 
         values.update(
             {
@@ -3868,9 +3739,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -3895,12 +3764,10 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         **kw,
     ):
         try:
-            organization_type_service_sous_categorie_sudo = (
-                self._document_check_access(
-                    "organization.type.service.sous.categorie",
-                    organization_type_service_sous_categorie_id,
-                    access_token,
-                )
+            organization_type_service_sous_categorie_sudo = self._document_check_access(
+                "organization.type.service.sous.categorie",
+                organization_type_service_sous_categorie_id,
+                access_token,
             )
         except (AccessError, MissingError):
             return request.redirect("/my")
@@ -3981,17 +3848,15 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             search_domain = []
             domain += search_domain
         # archive groups - Default Group By 'create_date'
-        archive_groups = self._get_archive_groups(
-            "organization.type.telephone", domain
-        )
+        archive_groups = self._get_archive_groups("organization.type.telephone", domain)
         if date_begin and date_end:
             domain += [
                 ("create_date", ">", date_begin),
                 ("create_date", "<=", date_end),
             ]
         # organization_type_telephones count
-        organization_type_telephone_count = (
-            OrganizationTypeTelephone.search_count(domain)
+        organization_type_telephone_count = OrganizationTypeTelephone.search_count(
+            domain
         )
         # pager
         pager = portal_pager(
@@ -4033,9 +3898,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }
@@ -4046,9 +3909,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
         )
 
     @http.route(
-        [
-            "/my/organization_type_telephone/<int:organization_type_telephone_id>"
-        ],
+        ["/my/organization_type_telephone/<int:organization_type_telephone_id>"],
         type="http",
         auth="public",
         website=True,
@@ -4169,9 +4030,9 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
             limit=self._items_per_page,
             offset=pager["offset"],
         )
-        request.session["my_organization_villes_history"] = (
-            organization_villes.ids[:100]
-        )
+        request.session["my_organization_villes_history"] = organization_villes.ids[
+            :100
+        ]
 
         values.update(
             {
@@ -4186,9 +4047,7 @@ class DemoMariadbSqlExample1Controller(CustomerPortal):
                 "searchbar_groupby": searchbar_groupby,
                 "searchbar_inputs": searchbar_inputs,
                 "search_in": search_in,
-                "searchbar_filters": OrderedDict(
-                    sorted(searchbar_filters.items())
-                ),
+                "searchbar_filters": OrderedDict(sorted(searchbar_filters.items())),
                 "sortby": sortby,
                 "filterby": filterby,
             }

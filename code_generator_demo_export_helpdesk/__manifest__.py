@@ -1,7 +1,6 @@
 {
     "name": (
-        "Setup testing environment for export data from helpdesk code"
-        " generator"
+        "Setup testing environment for export data from helpdesk code" " generator"
     ),
     "author": "TechnoLibre",
     "license": "AGPL-3",

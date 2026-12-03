@@ -34,6 +34,5 @@ class OrganizationTypeTelephone(models.Model):
         super(OrganizationTypeTelephone, self)._compute_access_url()
         for organization_type_telephone in self:
             organization_type_telephone.access_url = (
-                "/my/organization_type_telephone/%s"
-                % organization_type_telephone.id
+                "/my/organization_type_telephone/%s" % organization_type_telephone.id
             )
