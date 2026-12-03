@@ -469,73 +469,99 @@
     </template>
     <!-- Add snippets to menu -->
     <template id="snippet_structure" inherit_id="website.snippets">
-        <xpath expr="//div[@id='snippet_structure']/div[hasclass('o_panel_body')]" position="inside">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_helloworld_static_structure"
+                string="Demo Website Multiple Snippet Helloworld Static Structure"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_helloworld_structure"
+                string="Demo Website Multiple Snippet Helloworld Structure"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_individual_item_structure"
+                string="Demo Website Multiple Snippet Individual Item Structure"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_list_show_time_item_structure"
+                string="Demo Website Multiple Snippet List Show Time Item Structure"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_list_item_structure"
+                string="Demo Website Multiple Snippet List Item Structure"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_list_item_structure_generic"
+                string="Demo Website Multiple Snippet List Item Structure Generic"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_list_item_structure_double"
+                string="Demo Website Multiple Snippet List Item Structure Double"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_list_item_structure_double_short"
+                string="Demo Website Multiple Snippet List Item Structure Double Short"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
         </xpath>
     </template>
     <template id="snippet_content" inherit_id="website.snippets">
-        <xpath expr="//div[@id='snippet_content']/div[hasclass('o_panel_body')]" position="inside">
+        <xpath expr="//snippets[@id='snippet_content']" position="inside">
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_helloworld_content"
+                string="Demo Website Multiple Snippet Helloworld Content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_individual_item_content"
+                string="Demo Website Multiple Snippet Individual Item Content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
         </xpath>
     </template>
     <template id="snippet_feature" inherit_id="website.snippets">
-        <xpath expr="//div[@id='snippet_feature']/div[hasclass('o_panel_body')]" position="inside">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_helloworld_feature"
+                string="Demo Website Multiple Snippet Helloworld Feature"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_individual_item_feature"
+                string="Demo Website Multiple Snippet Individual Item Feature"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
         </xpath>
     </template>
     <template id="snippet_effect" inherit_id="website.snippets">
-        <xpath expr="//div[@id='snippet_effect']/div[hasclass('o_panel_body')]" position="inside">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_helloworld_effect"
+                string="Demo Website Multiple Snippet Helloworld Effect"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
             <t
                 t-snippet="demo_website_multiple_snippet.s_demo_website_multiple_snippet_individual_item_effect"
+                string="Demo Website Multiple Snippet Individual Item Effect"
+                group="content"
                 t-thumbnail="/demo_website_multiple_snippet/static/description/icon.png"
             />
         </xpath>
