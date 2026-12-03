@@ -56,9 +56,7 @@ def post_init_hook(env):
     # Generate snippet
     value_snippet = {
         "code_generator_id": code_generator_id.id,
-        "template_generate_website_snippet_controller_feature": (
-            "model_show_item_individual"
-        ),
+        "controller_feature": "model_show_item_individual",
         "enable_javascript": True,
         "model_name": "demo.model.portal",
         "snippet_type": "structure",
