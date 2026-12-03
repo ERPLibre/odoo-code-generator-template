@@ -47,7 +47,7 @@ for website_menu in website_menu_ids:
 """
 
     value["exclude_dependencies_str"] = (
-        "base;calendar;mail;muk_utils;muk_web_utils;web_editor"
+        "base;bus;calendar;html_editor;mail;muk_utils;muk_web_utils;web_editor"
     )
 
     # Export data parameter
