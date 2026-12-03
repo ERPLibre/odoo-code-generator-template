@@ -58,7 +58,6 @@ def post_init_hook(env):
     lst_depend_model = ["demo.model.internal"]
     dct_model = {
         "menu_name_keep_application": True,
-        "order": "id",
     }
     dct_field = {
         "feature_text": {
