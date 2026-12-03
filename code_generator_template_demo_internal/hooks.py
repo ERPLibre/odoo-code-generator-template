@@ -71,7 +71,7 @@ def post_init_hook(env):
     code_generator_id = env["code.generator.module"].create([value])
 
     # Add dependencies
-    code_generator_id.add_module_dependency("code_generator")
+    code_generator_id.add_module_dependency(["code_generator", "code_generator_hook"])
     # Generate module
     value = {"code_generator_ids": code_generator_id.ids}
     env["code.generator.writer"].create([value])

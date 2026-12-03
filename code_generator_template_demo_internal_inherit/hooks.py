@@ -57,6 +57,7 @@ def post_init_hook(env):
     # TODO HUMAN: update your dependencies
     lst_depend = [
         "code_generator",
+        "code_generator_hook",
     ]
     code_generator_id.add_module_dependency(lst_depend)
 
