@@ -10,9 +10,11 @@
         </section>
     </template>
     <template id="demo_website_leaflet_snippet" inherit_id="website.snippets">
-        <xpath expr="//div[@id='snippet_feature']//t[@t-snippet][last()]" position="after">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
             <t
                 t-snippet="demo_website_leaflet.s_demo_website_leaflet"
+                string="Leaflet"
+                group="content"
                 t-thumbnail="/demo_website_leaflet/static/description/icon.png"
             />
         </xpath>
