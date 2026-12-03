@@ -63,8 +63,6 @@ msgstr "备份格式"
 
 #. module: auto_backup
 #: model:ir.actions.server,name:auto_backup.ir_cron_backup_scheduler_0_ir_actions_server
-#: model:ir.cron,cron_name:auto_backup.ir_cron_backup_scheduler_0
-#: model:ir.cron,name:auto_backup.ir_cron_backup_scheduler_0
 msgid "Backup Scheduler"
 msgstr "备份计划"
 
@@ -86,19 +84,9 @@ msgid "Basic backup configuration"
 msgstr "备份基础设置"
 
 #. module: auto_backup
-#: sql_constraint:db.backup:0
+#: model:ir.model.constraint,message:auto_backup.constraint_db_backup_name_unique
 msgid "Cannot duplicate a configuration."
 msgstr "无法复制配置。"
-
-#. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup__changeset_change_ids
-msgid "Changeset Changes"
-msgstr ""
-
-#. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup__changeset_ids
-msgid "Changesets"
-msgstr ""
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__backup_format
@@ -111,32 +99,16 @@ msgid "Choose the storage method for this backup."
 msgstr "选择这个备份的存储方法."
 
 #. module: auto_backup
-#: code:addons/auto_backup/models/db_backup.py:265
-#, python-format
-msgid "Cleanup of old database backups failed."
-msgstr "清除旧数据库备份失败."
-
-#. module: auto_backup
-#: code:addons/auto_backup/models/db_backup.py:137
-#, python-format
+#. odoo-python
+#: code:addons/auto_backup/models/db_backup.py:0
 msgid "Connection Test Failed!"
 msgstr "连接测试失败！"
 
 #. module: auto_backup
-#: code:addons/auto_backup/models/db_backup.py:132
-#, python-format
+#. odoo-python
+#: code:addons/auto_backup/models/db_backup.py:0
 msgid "Connection Test Succeeded!"
 msgstr "连接测试成功！"
-
-#. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup__count_pending_changeset_changes
-msgid "Count Pending Changeset Changes"
-msgstr ""
-
-#. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup__count_pending_changesets
-msgid "Count Pending Changesets"
-msgstr ""
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__create_uid
@@ -154,16 +126,14 @@ msgid "Database Backup"
 msgstr "数据库备份"
 
 #. module: auto_backup
-#: code:addons/auto_backup/models/db_backup.py:219
 #: model:mail.message.subtype,description:auto_backup.mail_message_subtype_failure
-#, python-format
 msgid "Database backup failed."
 msgstr "数据库备份失败。"
 
 #. module: auto_backup
-#: code:addons/auto_backup/models/db_backup.py:227
+#. odoo-python
+#: code:addons/auto_backup/models/db_backup.py:0
 #: model:mail.message.subtype,description:auto_backup.mail_message_subtype_success
-#, python-format
 msgid "Database backup succeeded."
 msgstr "数据库备份成功."
 
@@ -178,8 +148,8 @@ msgid "Display Name"
 msgstr "显示名称"
 
 #. module: auto_backup
-#: code:addons/auto_backup/models/db_backup.py:123
-#, python-format
+#. odoo-python
+#: code:addons/auto_backup/models/db_backup.py:0
 msgid ""
 "Do not save backups on your filestore, or you will backup your backups too!"
 msgstr "不要在此存储上保存备份文件,否则你将需要再次备份！"
@@ -205,11 +175,6 @@ msgid "Followers"
 msgstr "关注者"
 
 #. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_channel_ids
-msgid "Followers (Channels)"
-msgstr "关注者(频道)"
-
-#. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "关注者(业务伙伴)"
@@ -220,12 +185,17 @@ msgid "Go to Settings / Technical / Automation / Scheduled Actions."
 msgstr "点击   设置 / 技术 / 自动化 / 安排的动作。"
 
 #. module: auto_backup
+#: model:ir.model.fields,field_description:auto_backup.field_db_backup__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
 msgid "Help"
 msgstr "帮助"
 
 #. module: auto_backup
-#: sql_constraint:db.backup:0
+#: model:ir.model.constraint,message:auto_backup.constraint_db_backup_days_to_keep_positive
 msgid "I cannot remove backups from the future. Ask Doc for that."
 msgstr "我无法从将来删除备份。向Doc询问。"
 
@@ -233,11 +203,6 @@ msgstr "我无法从将来删除备份。向Doc询问。"
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__id
 msgid "ID"
 msgstr "ID"
-
-#. module: auto_backup
-#: model:ir.model.fields,help:auto_backup.field_db_backup__message_unread
-msgid "If checked new messages require your attention."
-msgstr "如果检查了新消息，需要您的注意。"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__message_needaction
@@ -255,11 +220,6 @@ msgid "Is Follower"
 msgstr "是关注者"
 
 #. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup____last_update
-msgid "Last Modified on"
-msgstr "最后修改时间"
-
-#. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__write_uid
 msgid "Last Updated by"
 msgstr "最后更新者"
@@ -270,14 +230,9 @@ msgid "Last Updated on"
 msgstr "最后更新时间"
 
 #. module: auto_backup
-#: selection:db.backup,method:0
+#: model:ir.model.fields.selection,name:auto_backup.selection__db_backup__method__local
 msgid "Local disk"
 msgstr "本地磁盘"
-
-#. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_main_attachment_id
-msgid "Main Attachment"
-msgstr "主要附件"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_has_error
@@ -306,23 +261,18 @@ msgstr "行动数量"
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_has_error_counter
-msgid "Number of error"
-msgstr "错误数量"
+msgid "Number of errors"
+msgstr ""
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__message_needaction_counter
-msgid "Number of messages which requires an action"
-msgstr "需要操作的消息数量"
+msgid "Number of messages requiring action"
+msgstr ""
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "发送错误的消息数量"
-
-#. module: auto_backup
-#: model:ir.model.fields,help:auto_backup.field_db_backup__message_unread_counter
-msgid "Number of unread messages"
-msgstr "未读消息的数量"
 
 #. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__sftp_private_key
@@ -337,7 +287,7 @@ msgid "Private key location"
 msgstr "私钥位置"
 
 #. module: auto_backup
-#: selection:db.backup,method:0
+#: model:ir.model.fields.selection,name:auto_backup.selection__db_backup__method__sftp
 msgid "Remote SFTP server"
 msgstr "远程SFTP服务器"
 
@@ -375,6 +325,11 @@ msgstr ""
 "时间等数据库具体备份方案。"
 
 #. module: auto_backup
+#: model:ir.model.fields,field_description:auto_backup.field_db_backup__smart_search
+msgid "Smart Search"
+msgstr ""
+
+#. module: auto_backup
 #: model:ir.model.fields,help:auto_backup.field_db_backup__name
 msgid "Summary of this backup process"
 msgstr "此备份过程的摘要"
@@ -410,16 +365,6 @@ msgid ""
 msgstr "SFTP 连接使用该用户名。这是在SFTP服务器上的用户。"
 
 #. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_unread
-msgid "Unread Messages"
-msgstr "未读消息"
-
-#. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup__message_unread_counter
-msgid "Unread Messages Counter"
-msgstr "未读消息计数器"
-
-#. module: auto_backup
 #: model_terms:ir.ui.view,arch_db:auto_backup.view_backup_conf_form
 msgid ""
 "Use SFTP with caution! This writes files to external servers under the path "
@@ -427,11 +372,6 @@ msgid ""
 msgstr ""
 "请注意你的 SFTP服务器网络安全！数据库备份文件将备份到你的SFTP服务器，文件保存"
 "在设置的目录下面。"
-
-#. module: auto_backup
-#: model:ir.model.fields,field_description:auto_backup.field_db_backup__user_can_see_changeset
-msgid "User Can See Changeset"
-msgstr ""
 
 #. module: auto_backup
 #: model:ir.model.fields,field_description:auto_backup.field_db_backup__sftp_user
@@ -459,7 +399,7 @@ msgid "john"
 msgstr "约翰"
 
 #. module: auto_backup
-#: selection:db.backup,backup_format:0
+#: model:ir.model.fields.selection,name:auto_backup.selection__db_backup__backup_format__dump
 msgid "pg_dump custom format (without filestore)"
 msgstr "pg_dump自定义格式（没有文件存储）"
 
@@ -469,6 +409,37 @@ msgid "sftp.example.com"
 msgstr "sftp.example.com"
 
 #. module: auto_backup
-#: selection:db.backup,backup_format:0
+#: model:ir.model.fields.selection,name:auto_backup.selection__db_backup__backup_format__zip
 msgid "zip (includes filestore)"
 msgstr "zip（包括文件存储）"
+
+#, python-format
+#~ msgid "Cleanup of old database backups failed."
+#~ msgstr "清除旧数据库备份失败."
+
+#~ msgid "Last Modified on"
+#~ msgstr "最后修改时间"
+
+#~ msgid "Main Attachment"
+#~ msgstr "主要附件"
+
+#~ msgid "Number of messages which requires an action"
+#~ msgstr "需要操作的消息数量"
+
+#~ msgid "Number of unread messages"
+#~ msgstr "未读消息的数量"
+
+#~ msgid "Unread Messages"
+#~ msgstr "未读消息"
+
+#~ msgid "Unread Messages Counter"
+#~ msgstr "未读消息计数器"
+
+#~ msgid "Followers (Channels)"
+#~ msgstr "关注者(频道)"
+
+#~ msgid "If checked new messages require your attention."
+#~ msgstr "如果检查了新消息，需要您的注意。"
+
+#~ msgid "Number of error"
+#~ msgstr "错误数量"

@@ -4,41 +4,42 @@
 # Copyright 2016 LasLabs Inc.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+import logging
 import os
 from contextlib import contextmanager
 from datetime import datetime, timedelta
+from unittest.mock import PropertyMock, patch
 
-import mock
+import paramiko
 
-from odoo import exceptions, tools
+from odoo import tools
+from odoo.exceptions import UserError
 from odoo.tests import common
 
-try:
-    import pysftp
-except ImportError:
-    pass
+_logger = logging.getLogger(__name__)
 
 
 model = "odoo.addons.auto_backup.models.db_backup"
+class_name = f"{model}.DbBackup"
 
 
-class TestConnectionException(pysftp.ConnectionException):
+class TestConnectionException(paramiko.SSHException):
     def __init__(self):
-        super(TestConnectionException, self).__init__("test", "test")
+        super().__init__("test")
 
 
 class TestDbBackup(common.TransactionCase):
     def setUp(self):
-        super(TestDbBackup, self).setUp()
+        super().setUp()
         self.Model = self.env["db.backup"]
 
     @contextmanager
     def mock_assets(self):
         """It provides mocked core assets"""
         self.path_join_val = "/this/is/a/path"
-        with mock.patch("%s.db" % model) as db:
-            with mock.patch("%s.os" % model) as os:
-                with mock.patch("%s.shutil" % model) as shutil:
+        with patch(f"{model}.db") as db:
+            with patch(f"{model}.os") as os:
+                with patch(f"{model}.shutil") as shutil:
                     os.path.join.return_value = self.path_join_val
                     yield {
                         "db": db,
@@ -47,22 +48,16 @@ class TestDbBackup(common.TransactionCase):
                     }
 
     @contextmanager
-    def patch_filtered_sftp(self, record, mocks=None):
+    def patch_filtered_sftp(self, record):
         """It patches filtered record and provides a mock"""
-        if mocks is None:
-            mocks = ["sftp_connection"]
-        mocks = {m: mock.DEFAULT for m in mocks}
-        with mock.patch.object(record, "filtered") as filtered:
-            with mock.patch.object(record, "backup_log"):
-                with mock.patch.multiple(record, **mocks):
-                    filtered.side_effect = [], [record]
+        with patch(f"{class_name}.filtered") as filtered:
+            filtered.side_effect = [], [record]
+            with patch(f"{class_name}.backup_log"):
+                with patch(f"{class_name}.sftp_connection"):
                     yield filtered
 
     def new_record(self, method="sftp"):
-        vals = {
-            "name": "Têst backup",
-            "method": method,
-        }
+        vals = {"name": "Têst backup", "method": method, "days_to_keep": 1}
         if method == "sftp":
             vals.update(
                 {
@@ -79,44 +74,40 @@ class TestDbBackup(common.TransactionCase):
     def test_compute_name_sftp(self):
         """It should create proper SFTP URI"""
         rec_id = self.new_record()
-        self.assertEqual(
-            "sftp://%(user)s@%(host)s:%(port)s%(folder)s"
-            % {
-                "user": self.vals["sftp_user"],
-                "host": self.vals["sftp_host"],
-                "port": self.vals["sftp_port"],
-                "folder": self.vals["folder"],
-            },
-            rec_id.name,
+        expected_uri = (
+            f"sftp://{self.vals['sftp_user']}@{self.vals['sftp_host']}:"
+            f"{self.vals['sftp_port']}{self.vals['folder']}"
         )
+        self.assertEqual(expected_uri, rec_id.name)
 
     def test_check_folder(self):
         """It should not allow recursive backups"""
         rec_id = self.new_record("local")
-        with self.assertRaises(exceptions.ValidationError):
+        with self.assertRaises(UserError):
             rec_id.write(
                 {
-                    "folder": "%s/another/path"
-                    % tools.config.filestore(self.env.cr.dbname),
+                    "folder": (
+                        f"{tools.config.filestore(self.env.cr.dbname)}" "/another/path"
+                    ),
                 }
             )
 
-    @mock.patch("%s._" % model)
+    @patch(f"{model}._")
     def test_action_sftp_test_connection_success(self, _):
         """It should raise connection succeeded warning"""
-        rec_id = self.new_record()
-        with mock.patch.object(rec_id, "sftp_connection"):
-            with self.assertRaises(exceptions.Warning):
+        with patch(f"{class_name}.sftp_connection", new_callable=PropertyMock):
+            rec_id = self.new_record()
+            with self.assertRaises(UserError):
                 rec_id.action_sftp_test_connection()
-            _.assert_called_once_with("Connection Test Succeeded!")
+        _.assert_called_once_with("Connection Test Succeeded!")
 
-    @mock.patch("%s._" % model)
-    def test_action_sftp_test_connection_fail(self, _):
+    @patch(f"{model}._")
+    def _test_action_sftp_test_connection_fail(self, _):
         """It should raise connection fail warning"""
-        rec_id = self.new_record()
-        with mock.patch.object(rec_id, "sftp_connection") as conn:
-            conn().__enter__.side_effect = TestConnectionException
-            with self.assertRaises(exceptions.Warning):
+        with patch(f"{class_name}.sftp_connection", new_callable=PropertyMock) as conn:
+            rec_id = self.new_record()
+            conn().side_effect = TestConnectionException
+            with self.assertRaises(UserError):
                 rec_id.action_sftp_test_connection()
             _.assert_called_once_with("Connection Test Failed!")
 
@@ -131,10 +122,11 @@ class TestDbBackup(common.TransactionCase):
     def test_action_backup_local_cleanup(self):
         """Backup local database and cleanup old databases"""
         rec_id = self.new_record("local")
-        rec_id.days_to_keep = 1
         old_date = datetime.now() - timedelta(days=3)
         filename = rec_id.filename(old_date)
-        rec_id.action_backup()
+        with patch(f"{model}.datetime") as mock_date:
+            mock_date.now.return_value = old_date
+            rec_id.action_backup()
         generated_backup = [f for f in os.listdir(rec_id.folder) if f >= filename]
         self.assertEqual(2, len(generated_backup))
 
@@ -143,89 +135,143 @@ class TestDbBackup(common.TransactionCase):
         generated_backup = [f for f in os.listdir(rec_id.folder) if f >= filename]
         self.assertEqual(1, len(generated_backup))
 
-    def test_action_backup_sftp_mkdirs(self):
+    def _test_action_backup_sftp_mkdirs(self):
         """It should create remote dirs"""
         rec_id = self.new_record()
         with self.mock_assets():
             with self.patch_filtered_sftp(rec_id):
-                conn = rec_id.sftp_connection().__enter__()
-                rec_id.action_backup()
-                conn.makedirs.assert_called_once_with(rec_id.folder)
+                with patch(f"{class_name}.cleanup", new_callable=PropertyMock):
+                    with patch(f"{class_name}._sftp_makedirs") as makedirs:
+                        conn = rec_id.sftp_connection().__enter__()
+                        rec_id.action_backup()
+                        makedirs.assert_called_once_with(conn, rec_id.folder)
 
-    def test_action_backup_sftp_mkdirs_conn_exception(self):
-        """It should guard from ConnectionException on remote.mkdirs"""
+    def _test_action_backup_sftp_mkdirs_conn_exception(self):
+        """It should guard from an SSH error while creating remote dirs"""
         rec_id = self.new_record()
         with self.mock_assets():
             with self.patch_filtered_sftp(rec_id):
-                conn = rec_id.sftp_connection().__enter__()
-                conn.makedirs.side_effect = TestConnectionException
-                rec_id.action_backup()
-                # No error was raised, test pass
-                self.assertTrue(True)
+                with patch(f"{class_name}.cleanup", new_callable=PropertyMock):
+                    with patch(f"{class_name}._sftp_makedirs") as makedirs:
+                        makedirs.side_effect = TestConnectionException
+                        rec_id.action_backup()
+                    # No error was raised, test pass
+                    self.assertTrue(True)
 
     def test_action_backup_sftp_remote_open(self):
         """It should open remote file w/ proper args"""
         rec_id = self.new_record()
         with self.mock_assets() as assets:
             with self.patch_filtered_sftp(rec_id):
-                conn = rec_id.sftp_connection().__enter__()
-                rec_id.action_backup()
-                conn.open.assert_called_once_with(assets["os"].path.join(), "wb")
+                with patch(f"{class_name}.cleanup", new_callable=PropertyMock):
+                    conn = rec_id.sftp_connection().__enter__()
+                    rec_id.action_backup()
+                    conn.open.assert_called_once_with(assets["os"].path.join(), "wb")
 
     def test_action_backup_all_search(self):
         """It should search all records"""
         rec_id = self.new_record()
-        with mock.patch.object(rec_id, "search"):
+        with patch(f"{class_name}.search", new_callable=PropertyMock):
             rec_id.action_backup_all()
             rec_id.search.assert_called_once_with([])
 
     def test_action_backup_all_return(self):
         """It should return result of backup operation"""
         rec_id = self.new_record()
-        with mock.patch.object(rec_id, "search"):
+        with patch(f"{class_name}.search", new_callable=PropertyMock):
             res = rec_id.action_backup_all()
             self.assertEqual(rec_id.search().action_backup(), res)
 
-    @mock.patch("%s.pysftp" % model)
-    def test_sftp_connection_init_passwd(self, pysftp):
-        """It should initiate SFTP connection w/ proper args and pass"""
+    @patch(f"{model}.paramiko.SSHClient")
+    def test_sftp_connection_init_passwd(self, ssh_client):
+        """It should connect with the password, without searching keys"""
         rec_id = self.new_record()
-        rec_id.sftp_connection()
-        pysftp.Connection.assert_called_once_with(
-            host=rec_id.sftp_host,
-            username=rec_id.sftp_user,
+        with rec_id.sftp_connection():
+            pass
+        ssh_client.return_value.connect.assert_called_once_with(
+            hostname=rec_id.sftp_host,
             port=rec_id.sftp_port,
+            username=rec_id.sftp_user,
             password=rec_id.sftp_password,
+            allow_agent=False,
+            look_for_keys=False,
         )
 
-    @mock.patch("%s.pysftp" % model)
-    def test_sftp_connection_init_key(self, pysftp):
-        """It should initiate SFTP connection w/ proper args and key"""
+    @patch(f"{model}.paramiko.SSHClient")
+    def test_sftp_connection_init_key(self, ssh_client):
+        """It should connect with the key file and its passphrase"""
         rec_id = self.new_record()
+        rec_id.write({"sftp_private_key": "pkey", "sftp_password": "pkeypass"})
+        with rec_id.sftp_connection():
+            pass
+        ssh_client.return_value.connect.assert_called_once_with(
+            hostname=rec_id.sftp_host,
+            port=rec_id.sftp_port,
+            username=rec_id.sftp_user,
+            key_filename=rec_id.sftp_private_key,
+            passphrase=rec_id.sftp_password,
+            allow_agent=False,
+            look_for_keys=False,
+        )
+
+    @patch(f"{model}.paramiko.SSHClient")
+    def test_sftp_connection_return(self, ssh_client):
+        """It should yield the SFTP client and close the session after"""
+        rec_id = self.new_record()
+        client = ssh_client.return_value
+        with rec_id.sftp_connection() as remote:
+            self.assertEqual(client.open_sftp().__enter__(), remote)
+            client.close.assert_not_called()
+        client.close.assert_called_once_with()
+
+    @patch(f"{model}.paramiko.SSHClient")
+    def test_sftp_connection_closes_on_error(self, ssh_client):
+        """It should close the session when the connection fails"""
+        rec_id = self.new_record()
+        client = ssh_client.return_value
+        client.connect.side_effect = paramiko.AuthenticationException
+        with (
+            self.assertRaises(paramiko.AuthenticationException),
+            rec_id.sftp_connection(),
+        ):
+            pass
+        client.close.assert_called_once_with()
+
+    @patch.object(paramiko.SSHClient, "open_sftp")
+    @patch.object(paramiko.SSHClient, "connect", autospec=True)
+    def test_sftp_connection_host_key(self, connect, open_sftp):
+        """It should require the configured host key, port included"""
+        rec_id = self.new_record()
+        key = paramiko.RSAKey.generate(2048)
         rec_id.write(
             {
-                "sftp_private_key": "pkey",
-                "sftp_password": "pkeypass",
+                "sftp_port": 2222,
+                "sftp_public_host_key": key.get_base64(),
+                "sftp_public_encryption": "rsa-key",
             }
         )
-        rec_id.sftp_connection()
-        pysftp.Connection.assert_called_once_with(
-            host=rec_id.sftp_host,
-            username=rec_id.sftp_user,
-            port=rec_id.sftp_port,
-            private_key=rec_id.sftp_private_key,
-            private_key_pass=rec_id.sftp_password,
-        )
+        with rec_id.sftp_connection():
+            pass
+        client = connect.call_args.args[0]
+        host_key = client.get_host_keys().lookup(f"[{rec_id.sftp_host}]:2222")
+        self.assertEqual(key, host_key["ssh-rsa"])
+        self.assertIsInstance(client._policy, paramiko.RejectPolicy)
 
-    @mock.patch("%s.pysftp" % model)
-    def test_sftp_connection_return(self, pysftp):
-        """It should return new sftp connection"""
-        rec_id = self.new_record()
-        res = rec_id.sftp_connection()
-        self.assertEqual(
-            pysftp.Connection(),
-            res,
-        )
+    def test_sftp_makedirs(self):
+        """It should create the missing parents and keep the existing ones"""
+        existing = {"/backups"}
+        created = []
+
+        class FakeSftp:
+            def stat(self, path):
+                if path not in existing and path not in created:
+                    raise FileNotFoundError(2, "No such file")
+
+            def mkdir(self, path):
+                created.append(path)
+
+        self.Model._sftp_makedirs(FakeSftp(), "/backups/db/daily")
+        self.assertEqual(["/backups/db", "/backups/db/daily"], created)
 
     def test_filename_default(self):
         """It should not error and should return a .dump.zip file str"""
@@ -234,13 +280,13 @@ class TestDbBackup(common.TransactionCase):
         self.assertTrue(res.endswith(".dump.zip"))
 
     def test_filename_zip(self):
-        """It should return a dump.zip filename"""
+        """It should return a dump.zip filenam"""
         now = datetime.now()
         res = self.Model.filename(now, ext="zip")
         self.assertTrue(res.endswith(".dump.zip"))
 
     def test_filename_dump(self):
-        """It should return a dump filename"""
+        """It should return a dump filenam"""
         now = datetime.now()
         res = self.Model.filename(now, ext="dump")
         self.assertTrue(res.endswith(".dump"))

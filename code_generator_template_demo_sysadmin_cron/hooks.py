@@ -106,6 +106,7 @@ def post_init_hook(env):
             template_dir,
             lst_file_extra=[
                 os.path.join("data", "mail_message_subtype.xml"),
+                "pyproject.toml",
                 os.path.join("static", "description", "icon.svg"),
                 os.path.join("static", "description", "index.html"),
             ],

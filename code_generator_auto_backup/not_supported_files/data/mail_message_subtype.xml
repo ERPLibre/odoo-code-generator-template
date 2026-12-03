@@ -6,7 +6,6 @@
         <field name="res_model">db.backup</field>
         <field name="default" eval="False" />
     </record>
-
     <record id="mail_message_subtype_failure" model="mail.message.subtype">
         <field name="name">Backup Failed</field>
         <field name="description">Database backup failed.</field>
