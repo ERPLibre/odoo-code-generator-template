@@ -3,6 +3,9 @@ import os
 from odoo import SUPERUSER_ID, _, api, fields, models
 
 MODULE_NAME = "demo_helpdesk_data"
+# Date given to every date the tickets would otherwise take from the clock,
+# so that the exported data is the same on every run
+FIXED_DATE = "2021-08-07 18:15:44"
 
 
 def post_init_hook(env):
@@ -18,14 +21,19 @@ def post_init_hook(env):
             # helpdesk_mgmt's default_get assigns the current user when the
             # company enables automatic assignment, its default
             "user_id": False,
+            "last_stage_update": FIXED_DATE,
         }
         ticket1 = env[model_name].create(value1)
         value2 = {
             "name": "test2",
             "description": "Description 2",
+            "last_stage_update": FIXED_DATE,
         }
         ticket2 = env[model_name].create(value2)
         ticket2.assign_to_me()
+        # assign_to_me() stamps assigned_date with the clock; a write without
+        # user_id nor stage_id leaves the other dates alone
+        ticket2.assigned_date = FIXED_DATE
 
     # Add code generator
     value = {
