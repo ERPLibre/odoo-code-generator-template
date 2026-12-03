@@ -206,6 +206,15 @@ for website_menu in website_menu_ids:
     else:
         lst_id_website = [env.ref("website.default_website").id]
 
+    # website names each top menu through _() in the language of the user
+    # who installs it, and stores that text as the English source value: the
+    # exported name, and the xml id derived from it, would follow the
+    # language of the base. The export uses the English name website gives.
+    for website in env["website"].browse(lst_id_website):
+        website.menu_id.with_context(
+            lang="en_US"
+        ).name = f"Top Menu for Website {website.id}"
+
     lst_id_view = [
         b
         for a in env["website.page"].search([("website_id", "in", lst_id_website)])
