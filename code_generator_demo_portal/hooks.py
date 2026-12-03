@@ -169,9 +169,9 @@ def post_init_hook(env):
                 "code": """# This is a comment need it for test, thanks
 super(DemoModelPortal, self)._compute_access_url()
 for demo_model_portal in self:
-demo_model_portal.access_url = (
-    "/my/demo_model_portal/%s" % demo_model_portal.id
-)""",
+    demo_model_portal.access_url = (
+        "/my/demo_model_portal/%s" % demo_model_portal.id
+    )""",
                 "name": "_compute_access_url",
                 "param": "self",
                 "sequence": 0,
@@ -226,9 +226,9 @@ demo_model_portal.access_url = (
             {
                 "code": """super(DemoModel2Portal, self)._compute_access_url()
 for demo_model_2_portal in self:
-demo_model_2_portal.access_url = (
-    "/my/demo_model_2_portal/%s" % demo_model_2_portal.id
-)""",
+    demo_model_2_portal.access_url = (
+        "/my/demo_model_2_portal/%s" % demo_model_2_portal.id
+    )""",
                 "name": "_compute_access_url",
                 "param": "self",
                 "sequence": 0,
@@ -324,10 +324,10 @@ demo_model_2_portal.access_url = (
                 "code": """# This is a comment need it for test, thanks
 super(DemoModel3PortalDiagram, self)._compute_access_url()
 for demo_model_3_portal_diagram in self:
-demo_model_3_portal_diagram.access_url = (
-    "/my/demo_model_3_portal_diagram/%s"
-    % demo_model_3_portal_diagram.id
-)""",
+    demo_model_3_portal_diagram.access_url = (
+        "/my/demo_model_3_portal_diagram/%s"
+        % demo_model_3_portal_diagram.id
+    )""",
                 "name": "_compute_access_url",
                 "param": "self",
                 "sequence": 0,
