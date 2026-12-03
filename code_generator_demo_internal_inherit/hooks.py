@@ -345,10 +345,10 @@ def post_init_hook(env):
                 {
                     "code_generator_id": code_generator_id.id,
                     "view_type": "list",
-                    "view_name": "demo_model_internal_tree",
+                    "view_name": "demo_model_internal_list",
                     "m2o_model": model_demo_model_internal.id,
                     "view_item_ids": [(6, 0, lst_item_view)],
-                    "inherit_view_name": "demo_internal.demo_model_internal_view_tree",
+                    "inherit_view_name": "demo_internal.demo_model_internal_view_list",
                 }
             ]
         )

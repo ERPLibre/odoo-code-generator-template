@@ -40,10 +40,10 @@
         </field>
     </record>
 
-    <record id="demo_model_internal_view_pivot" model="ir.ui.view">
-        <field name="name">demo_model_internal_pivot</field>
+    <record id="demo_model_internal_view_list" model="ir.ui.view">
+        <field name="name">demo_model_internal_list</field>
         <field name="model">demo.model.internal</field>
-        <field name="inherit_id" ref="demo_internal.demo_model_internal_view_pivot" />
+        <field name="inherit_id" ref="demo_internal.demo_model_internal_view_list" />
         <field name="arch" type="xml">
             <xpath expr="//field[@name='banana']" position="after">
                 <field name="feature_text" />
@@ -51,10 +51,10 @@
         </field>
     </record>
 
-    <record id="demo_model_internal_view_list" model="ir.ui.view">
-        <field name="name">demo_model_internal_tree</field>
+    <record id="demo_model_internal_view_pivot" model="ir.ui.view">
+        <field name="name">demo_model_internal_pivot</field>
         <field name="model">demo.model.internal</field>
-        <field name="inherit_id" ref="demo_internal.demo_model_internal_view_tree" />
+        <field name="inherit_id" ref="demo_internal.demo_model_internal_view_pivot" />
         <field name="arch" type="xml">
             <xpath expr="//field[@name='banana']" position="after">
                 <field name="feature_text" />

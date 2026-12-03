@@ -147,8 +147,8 @@
         </field>
     </record>
 
-    <record id="demo_model_internal_view_tree" model="ir.ui.view">
-        <field name="name">demo_model_internal_tree</field>
+    <record id="demo_model_internal_view_list" model="ir.ui.view">
+        <field name="name">demo_model_internal_list</field>
         <field name="model">demo.model.internal</field>
         <field name="arch" type="xml">
             <list>
