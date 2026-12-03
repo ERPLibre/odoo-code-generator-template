@@ -11,9 +11,11 @@
     </template>
     <!-- Add snippets to menu -->
     <template id="snippet_effect" inherit_id="website.snippets">
-        <xpath expr="//div[@id='snippet_effect']/div[hasclass('o_panel_body')]" position="inside">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
             <t
                 t-snippet="demo_website_snippet.s_demo_website_snippet"
+                string="Demo Website Snippet"
+                group="content"
                 t-thumbnail="/demo_website_snippet/static/description/icon.png"
             />
         </xpath>
