@@ -46,10 +46,7 @@ class DemoPortalController(CustomerPortal):
         )
 
     @http.route(
-        [
-            "/my/demo_model_2_portals",
-            "/my/demo_model_2_portals/page/<int:page>",
-        ],
+        ["/my/demo_model_2_portals", "/my/demo_model_2_portals/page/<int:page>"],
         type="http",
         auth="user",
         website=True,
@@ -119,10 +116,7 @@ class DemoPortalController(CustomerPortal):
 
         # content according to pager and archive selected
         demo_model_2_portals = DemoModel2Portal.search(
-            domain,
-            order=order,
-            limit=self._items_per_page,
-            offset=pager["offset"],
+            domain, order=order, limit=self._items_per_page, offset=pager["offset"]
         )
         request.session["my_demo_model_2_portals_history"] = demo_model_2_portals.ids[
             :100
@@ -263,10 +257,7 @@ class DemoPortalController(CustomerPortal):
 
         # content according to pager and archive selected
         demo_model_3_portal_diagrams = DemoModel3PortalDiagram.search(
-            domain,
-            order=order,
-            limit=self._items_per_page,
-            offset=pager["offset"],
+            domain, order=order, limit=self._items_per_page, offset=pager["offset"]
         )
         request.session["my_demo_model_3_portal_diagrams_history"] = (
             demo_model_3_portal_diagrams.ids[:100]
@@ -410,10 +401,7 @@ class DemoPortalController(CustomerPortal):
 
         # content according to pager and archive selected
         demo_model_portals = DemoModelPortal.search(
-            domain,
-            order=order,
-            limit=self._items_per_page,
-            offset=pager["offset"],
+            domain, order=order, limit=self._items_per_page, offset=pager["offset"]
         )
         request.session["my_demo_model_portals_history"] = demo_model_portals.ids[:100]
 

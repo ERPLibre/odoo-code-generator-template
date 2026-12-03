@@ -1,51 +1,19 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-    <record id="demo_model_3_portal_diagram_view_diagram" model="ir.ui.view">
-        <field name="name">demo_model_3_portal_diagram_diagram</field>
-        <field name="model">demo.model_3.portal.diagram</field>
-        <field name="arch" type="xml">
-            <diagram>
-                <node
-                    form_view_ref="demo_model_portal_view_form"
-                    object="demo.model.portal"
-                    shape="rectangle:True"
-                    xpos="xpos"
-                    ypos="ypos"
-                >
-                    <field name="name" />
-                </node>
-                <arrow
-                    destination="demo_many2one_dst"
-                    form_view_ref="demo_model_2_portal_view_form"
-                    label="['name']"
-                    object="demo.model_2.portal"
-                    source="demo_many2one_src"
-                >
-                    <field name="demo_many2one_src" />
-                    <field name="demo_many2one_dst" />
-                    <field name="name" />
-                </arrow>
-                <label
-                    for=""
-                    string="Caution, all modification is live. Diagram model: demo.model_3.portal.diagram, node model: demo.model.portal and arrow model: demo.model_2.portal"
-                />
-            </diagram>
-        </field>
-    </record>
-
     <record id="demo_model_3_portal_diagram_view_form" model="ir.ui.view">
         <field name="name">demo_model_3_portal_diagram_form</field>
         <field name="model">demo.model_3.portal.diagram</field>
         <field name="arch" type="xml">
             <form string="Titre">
                 <sheet>
-                    <group>
-                        <field name="name" />
-                    </group>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only" />
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
                     <group>
                         <field name="diagram_demo2_ids" />
-                    </group>
-                    <group>
                         <field name="diagram_demo_ids" />
                     </group>
                 </sheet>
@@ -100,6 +68,18 @@
         </field>
     </record>
 
+    <record id="demo_model_3_portal_diagram_view_list" model="ir.ui.view">
+        <field name="name">demo_model_3_portal_diagram_list</field>
+        <field name="model">demo.model_3.portal.diagram</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="diagram_demo2_ids" />
+                <field name="diagram_demo_ids" />
+            </list>
+        </field>
+    </record>
+
     <record id="demo_model_3_portal_diagram_view_pivot" model="ir.ui.view">
         <field name="name">demo_model_3_portal_diagram_pivot</field>
         <field name="model">demo.model_3.portal.diagram</field>
@@ -115,28 +95,16 @@
         <field name="model">demo.model_3.portal.diagram</field>
         <field name="arch" type="xml">
             <search string="Demo model 3 portal diagram">
-                <filter domain="[('name','!=',False)]" name="name" string="Name" />
-                <filter domain="[('diagram_demo2_ids','!=',False)]" name="diagram_demo2_ids" string="One2Many demo 2" />
-                <filter domain="[('diagram_demo_ids','!=',False)]" name="diagram_demo_ids" string="One2Many demo" />
+                <field name="name" string="Name" />
+                <field name="diagram_demo2_ids" string="One2Many demo 2" />
+                <field name="diagram_demo_ids" string="One2Many demo" />
             </search>
-        </field>
-    </record>
-
-    <record id="demo_model_3_portal_diagram_view_tree" model="ir.ui.view">
-        <field name="name">demo_model_3_portal_diagram_tree</field>
-        <field name="model">demo.model_3.portal.diagram</field>
-        <field name="arch" type="xml">
-            <list>
-                <field name="name" />
-                <field name="diagram_demo2_ids" />
-                <field name="diagram_demo_ids" />
-            </list>
         </field>
     </record>
 
     <record id="demo_model_3_portal_diagram_demo_model_3_portal_diagram_action_window" model="ir.actions.act_window">
         <field name="name">Demo model 3 portal diagram</field>
         <field name="res_model">demo.model_3.portal.diagram</field>
-        <field name="view_mode">kanban,list,pivot,graph,form,diagram</field>
+        <field name="view_mode">kanban,list,pivot,graph,form</field>
     </record>
 </odoo>

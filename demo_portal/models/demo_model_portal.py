@@ -35,6 +35,9 @@ class DemoModelPortal(models.Model):
 
     demo_many2many = fields.Many2many(
         comodel_name="demo.model_2.portal",
+        relation="x_demo_model_2_portal_demo_model_portal_rel",
+        column1="demo_model_portal_id",
+        column2="demo_model_2_portal_id",
         string="Many2many demo",
     )
 
@@ -51,11 +54,7 @@ class DemoModelPortal(models.Model):
     )
 
     demo_selection = fields.Selection(
-        selection=[
-            ("test1", "Test 1"),
-            ("test2", "Test 2"),
-            ("test3", "Test 3"),
-        ],
+        selection=[("test1", "Test 1"), ("test2", "Test 2"), ("test3", "Test 3")],
         string="Selection demo",
     )
 

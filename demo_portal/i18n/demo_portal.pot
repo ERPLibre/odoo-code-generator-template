@@ -1,14 +1,14 @@
 # Translation of Odoo Server.
 # This file contains the translation of the following modules:
-#	* demo_portal
+# 	* demo_portal
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 12.0\n"
+"Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-04-09 07:13+0000\n"
-"PO-Revision-Date: 2022-04-09 07:13+0000\n"
-"Last-Translator: <>\n"
+"POT-Creation-Date: 2026-12-03 13:38+0000\n"
+"PO-Revision-Date: 2026-12-03 13:38+0000\n"
+"Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -223,19 +223,22 @@ msgstr ""
 
 #. module: demo_portal
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_home
-msgid "<i class=\"fa fa-plus-circle\"/>\n"
+msgid ""
+"<i class=\"fa fa-plus-circle\"/>\n"
 "                Demo Model Portal"
 msgstr ""
 
 #. module: demo_portal
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_home
-msgid "<i class=\"fa fa-plus-circle\"/>\n"
+msgid ""
+"<i class=\"fa fa-plus-circle\"/>\n"
 "                Demo Model_2 Portal"
 msgstr ""
 
 #. module: demo_portal
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_home
-msgid "<i class=\"fa fa-plus-circle\"/>\n"
+msgid ""
+"<i class=\"fa fa-plus-circle\"/>\n"
 "                Demo Model_3 Portal Diagram"
 msgstr ""
 
@@ -280,19 +283,26 @@ msgid "Activities"
 msgstr ""
 
 #. module: demo_portal
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__activity_exception_decoration
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__activity_state
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__activity_state
 msgid "Activity State"
 msgstr ""
 
 #. module: demo_portal
-#: code:addons/addons/TechnoLibre_odoo-code-generator-template/demo_portal/controllers/portal.py:78
-#: code:addons/addons/TechnoLibre_odoo-code-generator-template/demo_portal/controllers/portal.py:230
-#: code:addons/addons/TechnoLibre_odoo-code-generator-template/demo_portal/controllers/portal.py:385
-#: code:addons/demo_portal/controllers/portal.py:78
-#: code:addons/demo_portal/controllers/portal.py:230
-#: code:addons/demo_portal/controllers/portal.py:385
-#, python-format
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__activity_type_icon
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__activity_type_icon
+msgid "Activity Type Icon"
+msgstr ""
+
+#. module: demo_portal
+#. odoo-python
+#: code:addons/demo_portal/controllers/portal.py:0
 msgid "All"
 msgstr ""
 
@@ -304,14 +314,12 @@ msgstr ""
 
 #. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__demo_binary
-#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_portal_view_search
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 msgid "Binary demo"
 msgstr ""
 
 #. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__demo_binary_image
-#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_portal_view_search
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 msgid "Binary image demo"
 msgstr ""
@@ -321,11 +329,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_portal_view_search
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 msgid "Boolean demo"
-msgstr ""
-
-#. module: demo_portal
-#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_3_portal_diagram_view_diagram
-msgid "Caution, all modification is live. Diagram model: demo.model_3.portal.diagram, node model: demo.model.portal and arrow model: demo.model_2.portal"
 msgstr ""
 
 #. module: demo_portal
@@ -393,6 +396,7 @@ msgstr ""
 
 #. module: demo_portal
 #: model:ir.ui.menu,name:demo_portal.demo_portal
+#: model_terms:ir.ui.view,arch_db:demo_portal.snippet_structure
 msgid "Demo Portal"
 msgstr ""
 
@@ -517,14 +521,12 @@ msgstr ""
 
 #. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__xpos
-#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_portal_view_search
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 msgid "Diagram position x"
 msgstr ""
 
 #. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__ypos
-#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_portal_view_search
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 msgid "Diagram position y"
 msgstr ""
@@ -551,14 +553,12 @@ msgstr ""
 
 #. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__demo_float
-#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_portal_view_search
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 msgid "Float demo"
 msgstr ""
 
 #. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__demo_float_time
-#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_portal_view_search
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 msgid "Float time demo"
 msgstr ""
@@ -570,15 +570,21 @@ msgid "Followers"
 msgstr ""
 
 #. module: demo_portal
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__message_channel_ids
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__message_channel_ids
-msgid "Followers (Channels)"
-msgstr ""
-
-#. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__message_partner_ids
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__message_partner_ids
 msgid "Followers (Partners)"
+msgstr ""
+
+#. module: demo_portal
+#: model:ir.model.fields,help:demo_portal.field_demo_model_2_portal__activity_type_icon
+#: model:ir.model.fields,help:demo_portal.field_demo_model_portal__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: demo_portal
+#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_2_portal_view_search
+#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_portal_view_search
+msgid "Group by"
 msgstr ""
 
 #. module: demo_portal
@@ -589,6 +595,12 @@ msgid "HTML demo"
 msgstr ""
 
 #. module: demo_portal
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__has_message
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__id
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_3_portal_diagram__id
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__id
@@ -596,9 +608,15 @@ msgid "ID"
 msgstr ""
 
 #. module: demo_portal
-#: model:ir.model.fields,help:demo_portal.field_demo_model_2_portal__message_unread
-#: model:ir.model.fields,help:demo_portal.field_demo_model_portal__message_unread
-msgid "If checked new messages require your attention."
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__activity_exception_icon
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__activity_exception_icon
+msgid "Icon"
+msgstr ""
+
+#. module: demo_portal
+#: model:ir.model.fields,help:demo_portal.field_demo_model_2_portal__activity_exception_icon
+#: model:ir.model.fields,help:demo_portal.field_demo_model_portal__activity_exception_icon
+msgid "Icon to indicate an exception activity."
 msgstr ""
 
 #. module: demo_portal
@@ -615,7 +633,6 @@ msgstr ""
 
 #. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__demo_integer
-#: model_terms:ir.ui.view,arch_db:demo_portal.demo_model_portal_view_search
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 msgid "Integer demo"
 msgstr ""
@@ -632,13 +649,6 @@ msgid "LOADING..."
 msgstr ""
 
 #. module: demo_portal
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal____last_update
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_3_portal_diagram____last_update
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal____last_update
-msgid "Last Modified on"
-msgstr ""
-
-#. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__write_uid
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_3_portal_diagram__write_uid
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__write_uid
@@ -650,12 +660,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_3_portal_diagram__write_date
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__write_date
 msgid "Last Updated on"
-msgstr ""
-
-#. module: demo_portal
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__message_main_attachment_id
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__message_main_attachment_id
-msgid "Main Attachment"
 msgstr ""
 
 #. module: demo_portal
@@ -699,12 +703,14 @@ msgid "Messages"
 msgstr ""
 
 #. module: demo_portal
-#: code:addons/addons/TechnoLibre_odoo-code-generator-template/demo_portal/controllers/portal.py:75
-#: code:addons/addons/TechnoLibre_odoo-code-generator-template/demo_portal/controllers/portal.py:227
-#: code:addons/addons/TechnoLibre_odoo-code-generator-template/demo_portal/controllers/portal.py:382
-#: code:addons/demo_portal/controllers/portal.py:75
-#: code:addons/demo_portal/controllers/portal.py:227
-#: code:addons/demo_portal/controllers/portal.py:382
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__my_activity_date_deadline
+#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: demo_portal
+#. odoo-python
+#: code:addons/demo_portal/controllers/portal.py:0
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__name
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_3_portal_diagram__name
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__name
@@ -716,7 +722,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_create_demo_model_portal
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_portal
-#, python-format
 msgid "Name"
 msgstr ""
 
@@ -736,13 +741,8 @@ msgid "New Demo Model_3 Portal Diagram"
 msgstr ""
 
 #. module: demo_portal
-#: code:addons/addons/TechnoLibre_odoo-code-generator-template/demo_portal/controllers/portal.py:74
-#: code:addons/addons/TechnoLibre_odoo-code-generator-template/demo_portal/controllers/portal.py:226
-#: code:addons/addons/TechnoLibre_odoo-code-generator-template/demo_portal/controllers/portal.py:381
-#: code:addons/demo_portal/controllers/portal.py:74
-#: code:addons/demo_portal/controllers/portal.py:226
-#: code:addons/demo_portal/controllers/portal.py:381
-#, python-format
+#. odoo-python
+#: code:addons/demo_portal/controllers/portal.py:0
 msgid "Newest"
 msgstr ""
 
@@ -773,25 +773,19 @@ msgstr ""
 #. module: demo_portal
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__message_has_error_counter
 #: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__message_has_error_counter
-msgid "Number of error"
+msgid "Number of errors"
 msgstr ""
 
 #. module: demo_portal
 #: model:ir.model.fields,help:demo_portal.field_demo_model_2_portal__message_needaction_counter
 #: model:ir.model.fields,help:demo_portal.field_demo_model_portal__message_needaction_counter
-msgid "Number of messages which requires an action"
+msgid "Number of messages requiring action"
 msgstr ""
 
 #. module: demo_portal
 #: model:ir.model.fields,help:demo_portal.field_demo_model_2_portal__message_has_error_counter
 #: model:ir.model.fields,help:demo_portal.field_demo_model_portal__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr ""
-
-#. module: demo_portal
-#: model:ir.model.fields,help:demo_portal.field_demo_model_2_portal__message_unread_counter
-#: model:ir.model.fields,help:demo_portal.field_demo_model_portal__message_unread_counter
-msgid "Number of unread messages"
 msgstr ""
 
 #. module: demo_portal
@@ -822,18 +816,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_3_portal_diagram
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_my_demo_model_portal
 msgid "One2Many demo src"
-msgstr ""
-
-#. module: demo_portal
-#: selection:demo.model.portal,activity_state:0
-#: selection:demo.model_2.portal,activity_state:0
-msgid "Overdue"
-msgstr ""
-
-#. module: demo_portal
-#: selection:demo.model.portal,activity_state:0
-#: selection:demo.model_2.portal,activity_state:0
-msgid "Planned"
 msgstr ""
 
 #. module: demo_portal
@@ -881,7 +863,8 @@ msgstr ""
 #. module: demo_portal
 #: model:ir.model.fields,help:demo_portal.field_demo_model_2_portal__activity_state
 #: model:ir.model.fields,help:demo_portal.field_demo_model_portal__activity_state
-msgid "Status based on activities\n"
+msgid ""
+"Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
@@ -903,17 +886,17 @@ msgid "Submit Demo Model_3 Portal Diagram"
 msgstr ""
 
 #. module: demo_portal
-#: selection:demo.model.portal,demo_selection:0
+#: model:ir.model.fields.selection,name:demo_portal.selection__demo_model_portal__demo_selection__test1
 msgid "Test 1"
 msgstr ""
 
 #. module: demo_portal
-#: selection:demo.model.portal,demo_selection:0
+#: model:ir.model.fields.selection,name:demo_portal.selection__demo_model_portal__demo_selection__test2
 msgid "Test 2"
 msgstr ""
 
 #. module: demo_portal
-#: selection:demo.model.portal,demo_selection:0
+#: model:ir.model.fields.selection,name:demo_portal.selection__demo_model_portal__demo_selection__test3
 msgid "Test 3"
 msgstr ""
 
@@ -947,21 +930,9 @@ msgid "Titre"
 msgstr ""
 
 #. module: demo_portal
-#: selection:demo.model.portal,activity_state:0
-#: selection:demo.model_2.portal,activity_state:0
-msgid "Today"
-msgstr ""
-
-#. module: demo_portal
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__message_unread
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__message_unread
-msgid "Unread Messages"
-msgstr ""
-
-#. module: demo_portal
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_2_portal__message_unread_counter
-#: model:ir.model.fields,field_description:demo_portal.field_demo_model_portal__message_unread_counter
-msgid "Unread Messages Counter"
+#: model:ir.model.fields,help:demo_portal.field_demo_model_2_portal__activity_exception_decoration
+#: model:ir.model.fields,help:demo_portal.field_demo_model_portal__activity_exception_decoration
+msgid "Type of the exception activity on record."
 msgstr ""
 
 #. module: demo_portal
@@ -1011,4 +982,3 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:demo_portal.portal_create_demo_model_portal
 msgid "hh:mm"
 msgstr ""
-

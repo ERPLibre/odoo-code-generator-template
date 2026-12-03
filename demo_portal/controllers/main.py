@@ -67,16 +67,15 @@ class DemoPortalController(http.Controller):
         if kw.get("diagram_id") and kw.get("diagram_id").isdigit():
             vals["diagram_id"] = int(kw.get("diagram_id"))
 
-        new_demo_model_2_portal = request.env["demo.model_2.portal"].sudo().create(vals)
+        new_demo_model_2_portal = (
+            request.env["demo.model_2.portal"].sudo().create([vals])
+        )
         return werkzeug.utils.redirect(
             f"/my/demo_model_2_portal/{new_demo_model_2_portal.id}"
         )
 
     @http.route(
-        "/new/demo_model_3_portal_diagram",
-        type="http",
-        auth="user",
-        website=True,
+        "/new/demo_model_3_portal_diagram", type="http", auth="user", website=True
     )
     def create_new_demo_model_3_portal_diagram(self, **kw):
         name = http.request.env.user.name
@@ -99,7 +98,7 @@ class DemoPortalController(http.Controller):
             vals["name"] = kw.get("name")
 
         new_demo_model_3_portal_diagram = (
-            request.env["demo.model_3.portal.diagram"].sudo().create(vals)
+            request.env["demo.model_3.portal.diagram"].sudo().create([vals])
         )
         return werkzeug.utils.redirect(
             f"/my/demo_model_3_portal_diagram/{new_demo_model_3_portal_diagram.id}"
@@ -317,7 +316,7 @@ class DemoPortalController(http.Controller):
             if ypos_value.isdigit():
                 vals["ypos"] = int(ypos_value)
 
-        new_demo_model_portal = request.env["demo.model.portal"].sudo().create(vals)
+        new_demo_model_portal = request.env["demo.model.portal"].sudo().create([vals])
         return werkzeug.utils.redirect(
             f"/my/demo_model_portal/{new_demo_model_portal.id}"
         )

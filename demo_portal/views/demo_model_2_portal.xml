@@ -6,20 +6,19 @@
         <field name="arch" type="xml">
             <form string="Titre">
                 <sheet>
-                    <group>
-                        <field name="name" />
-                    </group>
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only" />
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
                     <group>
                         <field name="demo_many2one_dst" />
-                    </group>
-                    <group>
                         <field name="demo_many2one_src" />
-                    </group>
-                    <group>
                         <field name="diagram_id" />
                     </group>
                 </sheet>
-                <chatter/>
+                <chatter />
             </form>
         </field>
     </record>
@@ -80,6 +79,19 @@
         </field>
     </record>
 
+    <record id="demo_model_2_portal_view_list" model="ir.ui.view">
+        <field name="name">demo_model_2_portal_list</field>
+        <field name="model">demo.model_2.portal</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="demo_many2one_dst" />
+                <field name="demo_many2one_src" />
+                <field name="diagram_id" />
+            </list>
+        </field>
+    </record>
+
     <record id="demo_model_2_portal_view_pivot" model="ir.ui.view">
         <field name="name">demo_model_2_portal_pivot</field>
         <field name="model">demo.model_2.portal</field>
@@ -98,24 +110,29 @@
         <field name="model">demo.model_2.portal</field>
         <field name="arch" type="xml">
             <search string="Demo model 2 portal">
-                <filter domain="[('name','!=',False)]" name="name" string="Name" />
-                <filter domain="[('demo_many2one_dst','!=',False)]" name="demo_many2one_dst" string="Many2one dst" />
-                <filter domain="[('demo_many2one_src','!=',False)]" name="demo_many2one_src" string="Many2one src" />
-                <filter domain="[('diagram_id','!=',False)]" name="diagram_id" string="Diagram" />
+                <field name="name" string="Name" />
+                <field name="demo_many2one_dst" string="Many2one dst" />
+                <field name="demo_many2one_src" string="Many2one src" />
+                <field name="diagram_id" string="Diagram" />
+                <group expand="1" string="Group by">
+                    <filter
+                        string="Many2one dst"
+                        name="groupby_demo_many2one_dst"
+                        context="{'group_by':'demo_many2one_dst'}"
+                    />
+                    <filter
+                        string="Many2one src"
+                        name="groupby_demo_many2one_src"
+                        context="{'group_by':'demo_many2one_src'}"
+                    />
+                    <filter string="Diagram" name="groupby_diagram" context="{'group_by':'diagram_id'}" />
+                </group>
+                <searchpanel>
+                    <field name="demo_many2one_dst" string="Many2one dst" icon="fa-th-list" />
+                    <field name="demo_many2one_src" string="Many2one src" icon="fa-th-list" />
+                    <field name="diagram_id" string="Diagram" icon="fa-th-list" />
+                </searchpanel>
             </search>
-        </field>
-    </record>
-
-    <record id="demo_model_2_portal_view_tree" model="ir.ui.view">
-        <field name="name">demo_model_2_portal_tree</field>
-        <field name="model">demo.model_2.portal</field>
-        <field name="arch" type="xml">
-            <list>
-                <field name="name" />
-                <field name="demo_many2one_dst" />
-                <field name="demo_many2one_src" />
-                <field name="diagram_id" />
-            </list>
         </field>
     </record>
 

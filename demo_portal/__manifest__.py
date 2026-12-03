@@ -9,8 +9,8 @@
     "depends": [
         "mail",
         "portal",
-        "website",
         "web_timeline",
+        "website",
     ],
     "data": [
         "security/ir.model.access.csv",
@@ -21,10 +21,8 @@
         "views/menu.xml",
         "views/snippets.xml",
     ],
-    "web.assets_frontend": ["demo_portal/static/src/js/portal.demo_portal.js"],
-    "website.assets_frontend": [
-        "demo_portal/static/src/js/website.demo_portal.animation.js",
-        "demo_portal/static/src/scss/demo_portal.scss",
-    ],
+    "assets": {
+        "web.assets_frontend": ["demo_portal/static/src/scss/demo_portal.scss"],
+    },
     "installable": True,
 }
