@@ -32,8 +32,6 @@ def post_init_hook(env):
                 "theme_website_primary_color": "#abc",
                 "theme_website_secondary_color": "#def",
                 "theme_website_extra_1_color": "#159",
-                "theme_website_extra_2_color": "#f15",
-                "theme_website_extra_3_color": "#a5c",
                 "theme_website_body_color": "#1b8",
                 "theme_website_footer_color": "#71f",
                 "theme_website_menu_color": "#091",
