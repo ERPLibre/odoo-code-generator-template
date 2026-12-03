@@ -24,5 +24,8 @@ class DemoWebsiteLeafletMap(models.Model):
 
     feature_id = fields.Many2many(
         comodel_name="demo.website_leaflet.map.feature",
+        relation="x_demo_website_leaflet_map_demo_website_leaflet_map_feature_rel",
+        column1="demo_website_leaflet_map_id",
+        column2="demo_website_leaflet_map_feature_id",
         string="Features",
     )

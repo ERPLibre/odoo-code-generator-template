@@ -23,12 +23,11 @@
         "views/geoengine.xml",
         "views/snippets.xml",
     ],
-    "website.assets_frontend": [
-        "demo_website_leaflet/static/src/scss/leaflet.scss"
-        "demo_website_leaflet/static/src/scss/leaflet_custom.scss",
-        "demo_website_leaflet/static/src/js/website.leaflet.animation.js",
-        "demo_website_leaflet/static/src/js/lib/leaflet.js",
-        "demo_website_leaflet/static/src/js/lib/leaflet-providers.js",
-    ],
+    "assets": {
+        "web.assets_frontend": [
+            "demo_website_leaflet/static/src/scss/leaflet.scss",
+            "demo_website_leaflet/static/src/scss/leaflet_custom.scss",
+        ],
+    },
     "installable": True,
 }

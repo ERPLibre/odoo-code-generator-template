@@ -6,32 +6,21 @@
         <field name="arch" type="xml">
             <form string="Titre">
                 <sheet>
-                    <div class="oe_button_box" name="button_box">
-                        <field name="active" invisible="1" />
-                        <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active" />
+                    <field name="active" invisible="1" />
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active" />
+                    <div class="oe_title">
+                        <label for="category_id" class="oe_edit_only" />
+                        <h1>
+                            <field name="category_id" />
+                        </h1>
                     </div>
                     <group>
-                        <field name="category_id" />
-                    </group>
-                    <group>
                         <field name="geo_line" widget="geo_edit_map" />
-                    </group>
-                    <group>
                         <field name="geo_point" widget="geo_edit_map" />
-                    </group>
-                    <group>
                         <field name="geo_polygon" widget="geo_edit_map" />
-                    </group>
-                    <group>
                         <field name="html_text" />
-                    </group>
-                    <group>
                         <field name="name" />
-                    </group>
-                    <group>
                         <field name="open_popup" />
-                    </group>
-                    <group>
                         <field name="type" />
                     </group>
                 </sheet>
@@ -39,7 +28,7 @@
         </field>
     </record>
 
-    <record id="demo_website_leaflet_map_feature_view_form1" model="ir.ui.view">
+    <record id="demo_website_leaflet_map_feature_view_geoengine" model="ir.ui.view">
         <field name="name">demo_website_leaflet_map_feature_geoengine</field>
         <field name="model">demo.website_leaflet.map.feature</field>
         <field name="arch" type="xml">
@@ -51,8 +40,8 @@
         </field>
     </record>
 
-    <record id="demo_website_leaflet_map_feature_view_tree" model="ir.ui.view">
-        <field name="name">demo_website_leaflet_map_feature_tree</field>
+    <record id="demo_website_leaflet_map_feature_view_list" model="ir.ui.view">
+        <field name="name">demo_website_leaflet_map_feature_list</field>
         <field name="model">demo.website_leaflet.map.feature</field>
         <field name="arch" type="xml">
             <list>
